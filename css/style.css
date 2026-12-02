@@ -11044,9 +11044,13 @@ html:has(.status-page) body {
     gap: 32px;
   }
 
+  /* 照片四周都有重點圖示，不裁切：依原比例顯示，寬度上限同原圖 */
   .badge-photo {
+    width: 100%;
+    max-width: 520px;
     min-height: 0;
-    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    aspect-ratio: 520 / 585;
   }
 
   .badge-split .badge-grid {
@@ -11107,7 +11111,12 @@ html:has(.status-page) body {
 
   .pic-duty-img {
     min-height: 0;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* 橫幅裁切時對準下方的安全帽、護目鏡與無線電 */
+  .pic-duty-img img {
+    object-position: 50% 78%;
   }
 
   .pic-duty-body {
@@ -11181,6 +11190,15 @@ html:has(.status-page) body {
   .member-img {
     min-height: 0;
     aspect-ratio: 3 / 2;
+  }
+
+  /* governance_3 房屋模型：3:2 會切掉屋頂與手，改正方形並對準下半部 */
+  .member.is-house .member-img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .member.is-house .member-img img {
+    object-position: 50% 35%;
   }
 
   .member-list {
@@ -12990,10 +13008,6 @@ html:has(.status-page) body {
 
   .scope-grid.is-portrait .item-title {
     margin-bottom: 8px;
-  }
-
-  .badge-photo {
-    aspect-ratio: 3 / 2;
   }
 
   .badge-split .badge-card {
