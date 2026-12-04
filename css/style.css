@@ -3181,11 +3181,10 @@
   margin-top: -108px;
 }
 
-/* 分組卡：各組用 --group-color（框線、icon 底、圓點）與 --group-bg（標題區底色） */
+/* 分組卡：各組用 --group-color（icon 底、圓點）與 --group-bg（整張卡底色，標題區與清單區同色），無外框 */
 .group-card {
   height: 100%;
-  border: 6px solid var(--group-color);
-  background: var(--white);
+  background: var(--group-bg);
 }
 
 .group-card.is-env {
@@ -3205,7 +3204,7 @@
 
 .group-card-head {
   position: relative;
-  padding: 48px;
+  padding: 48px 48px 0;
   background: var(--group-bg);
 }
 
@@ -12640,7 +12639,7 @@ html:has(.status-page) body {
   }
 
   .group-card-head {
-    padding: 32px;
+    padding: 32px 32px 0;
   }
 
   .group-card-list {
