@@ -210,9 +210,9 @@
       </div>
     </section>
 
-    <!-- content2 -->
+<!-- content2：空氣汙染排放管控 -->
     <section>
-      <div class="sec-padding pb-0">
+      <div class="sec-padding">
         <div class="container">
           <h2 class="h2-title mb-4 text-center"><span>空氣汙染</span>排放管控</h2>
           <div class="row">
@@ -224,10 +224,34 @@
               </div>
             </div>
             <div class="col-xl-6 mt-4 mt-xl-0 order-last order-xl-0">
-              <img src="img/environ_960x500_2.jpg" alt="size_960x500" class="w-100 h-100 object-fit-cover">
+              <img src="img/environ_960x500_2.jpg" alt="size_960x500" class="w-100 h-100 object-fit-cover is-round">
             </div>
-            <div class="col-12 mt-4">
-              <div class="perf-table-wrap">
+          </div>
+          <div class="row g-4 mt-4">
+            <div class="col-md-6 col-xl-4">
+              <div class="pay-card">
+                <h3 class="pay-title">氮氧化物(NOx)<small>（噸(CO<sub>2</sub>e)）</small></h3>
+                <div class="mini-col" data-axis="line" data-values="888.61,1040.17,1275.89" data-labels="888.61|1,040.17|1,275.89"></div>
+                <p class="mini-note">油耗量X氮氧化物排放係數<br>排放係數依據EIAPP數據</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="pay-card">
+                <h3 class="pay-title">硫氧化物(SOx)<small>（噸(CO<sub>2</sub>e)）</small></h3>
+                <div class="mini-col" data-axis="line" data-values="165.22,246.08,304.70" data-labels="165.22|246.08|304.70"></div>
+                <p class="mini-note">總油耗量(Kg)X含硫量(%)X20/1,000,000</p>
+              </div>
+            </div>
+            <div class="col-md-12 col-xl-4">
+              <div class="pay-card">
+                <h3 class="pay-title">懸浮微粒PM10<small>（噸(CO<sub>2</sub>e)）</small></h3>
+                <div class="mini-col" data-axis="line" data-values="79.58,125.26,152.18" data-labels="79.58|125.26|152.18"></div>
+                <p class="mini-note">燃油消耗量 X 排放係數</p>
+              </div>
+            </div>
+          </div>
+          <!-- 原空氣汙染排放表（改為 mini-col 圖表，js/chart.js）
+          <div class="perf-table-wrap">
                 <table class="perf-table air-table">
                   <thead>
                     <tr>
@@ -263,138 +287,165 @@
                       <td>燃油消耗量 X 排放係數</td>
                     </tr>
                   </tbody>
-                  <!-- <tbody>
+                  
+                </table>
+              </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- content1：污水管理（灰底，左圖右文） -->
+    <section class="policy bg-gray">
+      <div class="container">
+        <div class="sec-padding">
+          <div class="row row-gap-4 row-gap-sm-5 align-items-center">
+            <div class="col-lg-6">
+              <div class="ps-lg-5">
+                <h2 class="h2-title mb-4" id="sewage"><span>污水</span>管理</h2>
+                <p class="text-justify mb-0">辦公室僅產生生活污水，由大樓管委會接管至政府污水下水道處理。船舶則遵守 IMO《MARPOL》附則四：生活污水分類管理；洗艙水與甲板水收集至儲存櫃，離港至適當距離後再排海，若含有害物質則於港口安排岸收；艙底水一律先經油水分離器處理。並以「落實執行、嚴格監控、定期查驗、提升改善」的循環管理，持續提升廢水與廢棄物管理效能。</p>
+              </div>
+            </div>
+            <div class="col-lg-6 order-lg-first">
+              <img src="img/environ_960x500_3.jpg" alt="size_960x500" class="w-100 object-fit-cover is-round">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- content2：廢棄物管理（白底） -->
+    <section>
+      <div class="sec-padding">
+        <div class="container">
+          <h2 class="h2-title mb-4 text-center"><span>廢棄物</span>管理</h2>
+          <div class="perf-table-wrap">
+            <table class="perf-table text-table">
+              <thead>
+                <tr>
+                  <th scope="col">項目</th>
+                  <th scope="col">內容</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_82.png" alt="" width="38" height="38"></span><span>經營範圍</span></th>
+                  <td>主要營運為船舶管理服務與散裝船舶運送服務；建設公司則委託外包營造廠施工。</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_71.png" alt="" width="38" height="38"></span><span>依循公約</span></th>
+                  <td>船舶均遵循《MARPOL》公約，制定垃圾管理計畫書及紀錄簿；MARPOL 禁止向海洋排放幾乎任何形式的垃圾，包括塑膠。</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_97.png" alt="" width="38" height="38"></span><span>食品廢棄物</span></th>
+                  <td>唯一豁免為食品廢棄物：依 MARPOL 附則 V，僅允許船舶於航行途中、盡可能遠離陸地處排放入海。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sea-range" aria-hidden="true">
+            <span class="sea-land"><img src="img/icon/icon_240x240_87.png" alt="" width="48" height="48"></span>
+            <div class="sea-bar">
+              <img src="img/images_007.jpg" alt="" class="sea-photo" width="1030" height="200" loading="lazy">
+              <span class="sea-mark" style="--at: 20%"><b>3</b>海里</span>
+              <span class="sea-mark" style="--at: 80%"><b>12</b>海里</span>
+              <img src="img/icon/icon_240x240_82.png" alt="" width="48" height="48" class="sea-ship">
+            </div>
+          </div>
+          <div class="row gy-4 mt-0">
+            <div class="col-md-6">
+              <p class="sea-card mb-0">經粉碎或研磨、可通過孔徑 25 毫米（mm）以下格柵者，須距最近陸地 3 海里以上始得排放。</p>
+            </div>
+            <div class="col-md-6">
+              <p class="sea-card is-far mb-0">未經粉碎或研磨者，須距最近陸地 12 海里以上始得排放。</p>
+            </div>
+          </div>
+          <div class="pic-row mt-5">
+            <div class="pic-img">
+              <img src="img/images_067.jpg" alt="船舶垃圾分類" width="520" height="740" loading="lazy">
+            </div>
+            <div class="pic-text">
+              <div class="perf-table-wrap">
+                <table class="perf-table text-table">
+                  <thead>
                     <tr>
-                      <td colspan="6" class="text-start text-wrap bg-transparent">
-                        <p class="mb-0">備註：2025年接收新造船舶數量增加</p>
-                        <p class="mb-0">資料來源:2025年StormGeo專業氣象導航系統</p>
-                      </td>
+                      <th scope="col">項目</th>
+                      <th scope="col">內容</th>
                     </tr>
-                  </tbody> -->
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_83.png" alt="" width="38" height="38"></span><span>船舶營運</span></th>
+                      <td>船員生活垃圾、日常保養垃圾及食物垃圾等，由船端依安全管理系統辦法「FBP-07-06」管理。</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_98.png" alt="" width="38" height="38"></span><span>船端</span></th>
+                      <td>落實垃圾分類蒐集、處置與記錄，並詳實登載於《垃圾紀錄簿》。</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_73.png" alt="" width="38" height="38"></span><span>公司端</span></th>
+                      <td>透過不定期抽檢及年度回報監控合規。</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_99.png" alt="" width="38" height="38"></span><span>正德資產公司</span></th>
+                      <td>廢棄物主要來自工地拆除與施工，包含廢棄土、泥砂、石塊、磚瓦及混凝土塊，皆委由合格清運廠商處理，嚴禁隨意棄置。</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_91.png" alt="" width="38" height="38"></span><span>持續強化</span></th>
+                      <td>持續推動廢棄物減量、分類與回收，確保工地噪音、廢棄物等不影響當地社區，降低營運對環境的衝擊。</td>
+                    </tr>
+                  </tbody>
                 </table>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- content1 -->
-    <section class="policy">
-      <div class="container">
-        <div class="sec-padding">
-          <div class="row row-gap-4 row-gap-sm-5">
-            <div class="col-lg-6">
-              <div class="pe-lg-5">
-                <h2 class="h2-title mb-4" id="sewage"><span>污水</span>管理</h2>
-                <p class="text-justify">辦公室僅產生生活污水，由大樓管委會接管至政府污水下水道處理。船舶則遵守 IMO《MARPOL》附則四：生活污水分類管理；洗艙水與甲板水收集至儲存櫃，離港至適當距離後再排海，若含有害物質則於港口安排岸收；艙底水一律先經油水分離器處理。並以「落實執行、嚴格監控、定期查驗、提升改善」的循環管理，持續提升廢水與廢棄物管理效能。</p>
-              </div>
-            </div>
-            <div class="col-lg-6">
-              <div class="h-100">
-                <img src="img/environ_960x500_3.jpg" alt="size_960x500" class="w-100 h-100 object-fit-cover">
-              </div>
-            </div>
+          <div class="note-bar mt-4">
+            <span class="text-icon"><img src="img/icon/icon_240x240_118.png" alt="" width="38" height="38"></span>
+            <p class="mb-0">2025 年度船端與辦公大樓皆無產生有害廢棄物，非有害廢棄物如下表：</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- content2 -->
-    <section class="bg-color">
+    <!-- content2-2：非有害廢棄物（灰底，圖表） -->
+    <section class="bg-gray">
       <div class="sec-padding">
         <div class="container">
-          <h2 class="h2-title text-white mb-4 text-center">廢棄物管理</h2>
-          <div class="photo-frame deep-blue p-md-5 p-4 bg-white">
-            <div class="perf-table-wrap">
-              <table class="perf-table text-table">
-                <thead>
-                  <tr>
-                    <th scope="col">項目</th>
-                    <th scope="col">內容</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_82.png" alt="" width="38" height="38"></span><span>經營範圍</span></th>
-                    <td>主要營運為船舶管理服務與散裝船舶運送服務；建設公司則委託外包營造廠施工。</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_71.png" alt="" width="38" height="38"></span><span>依循公約</span></th>
-                    <td>船舶均遵循《MARPOL》公約，制定垃圾管理計畫書及紀錄簿；MARPOL 禁止向海洋排放幾乎任何形式的垃圾，包括塑膠。</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_97.png" alt="" width="38" height="38"></span><span>食品廢棄物</span></th>
-                    <td>唯一豁免為食品廢棄物：依 MARPOL 附則 V，僅允許船舶於航行途中、盡可能遠離陸地處排放入海。</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="sea-range" aria-hidden="true">
-              <span class="sea-land"><img src="img/icon/icon_240x240_87.png" alt="" width="48" height="48"></span>
-              <div class="sea-bar">
-                <img src="img/images_007.jpg" alt="" class="sea-photo" width="1030" height="200" loading="lazy">
-                <span class="sea-mark" style="--at: 20%"><b>3</b>海里</span>
-                <span class="sea-mark" style="--at: 80%"><b>12</b>海里</span>
-                <img src="img/icon/icon_240x240_82.png" alt="" width="48" height="48" class="sea-ship">
+          <h5 class="h5-title mb-4"><span></span>船端產生之非有害廢棄物</h5>
+          <!-- 第四輪：現場／離場兩張雙年橫條 → 一張堆疊橫條（現場 theme＋離場 orange），上方年度切換，js/chart.js -->
+          <div class="chart-card bg-white">
+            <div class="waste-head">
+              <div class="year-chips" role="group" aria-label="切換年度">
+                <button type="button" class="risk-chip" data-year="0" aria-pressed="false" aria-controls="shipWaste">2024年</button>
+                <button type="button" class="risk-chip" data-year="1" aria-pressed="true" aria-controls="shipWaste">2025年</button>
               </div>
+              <ul class="chart-legend list-unstyled">
+                <li><span class="is-theme"></span>現場</li>
+                <li><span class="is-orange"></span>離場</li>
+                <li class="chart-legend-note">廢棄物的產生(m<sup>3</sup>)</li>
+              </ul>
             </div>
-            <div class="row gy-4 mt-0">
-              <div class="col-md-6">
-                <p class="sea-card mb-0">經粉碎或研磨、可通過孔徑 25 毫米（mm）以下格柵者，須距最近陸地 3 海里以上始得排放。</p>
+            <div class="waste-stack" id="shipWaste" data-unit="m³"
+              data-items="塑膠廢棄物|食物廢棄物|生活廢棄物|食用油|燃燒灰燼"
+              data-on="0,47.6,11.852,0.075,0.108;0,44.205,20.61,0.293,1.281"
+              data-on-labels="–|47.60|11.852|0.075|0.108;x|44.205|20.61|0.293|1.281"
+              data-on-ways="–|排放入海|焚化(incinerate)|焚化(incinerate)|–;–|排放入海|焚化(incinerate)|焚化(incinerate)|–"
+              data-off="31.19,5.45,26.6,0.239,0.642;44.14,5.68,32.444,0.293,1.281"
+              data-off-labels="31.19|5.45|26.60|0.239|0.642;44.14|5.68|32.444|0.293|1.281"
+              data-off-ways="送岸處理|送岸處理|送岸處理|送岸處理|送岸處理;送岸處理|送岸處理|送岸處理|送岸處理|送岸處理"></div>
+            <dl class="waste-ways">
+              <div>
+                <dt>現場</dt>
+                <dd>處理方式：食物廢棄物排放入海；生活廢棄物、食用油焚化(incinerate)</dd>
               </div>
-              <div class="col-md-6">
-                <p class="sea-card is-far mb-0">未經粉碎或研磨者，須距最近陸地 12 海里以上始得排放。</p>
+              <div>
+                <dt>離場</dt>
+                <dd>處理方式：送岸處理</dd>
               </div>
-            </div>
+            </dl>
           </div>
-          <div class="photo-frame deep-blue p-md-5 p-4 bg-white mt-4">
-            <div class="pic-row">
-              <div class="pic-img">
-                <img src="img/images_067.jpg" alt="船舶垃圾分類" width="520" height="740" loading="lazy">
-              </div>
-              <div class="pic-text">
-                <div class="perf-table-wrap">
-                  <table class="perf-table text-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">項目</th>
-                        <th scope="col">內容</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_83.png" alt="" width="38" height="38"></span><span>船舶營運</span></th>
-                        <td>船員生活垃圾、日常保養垃圾及食物垃圾等，由船端依安全管理系統辦法「FBP-07-06」管理。</td>
-                      </tr>
-                      <tr>
-                        <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_98.png" alt="" width="38" height="38"></span><span>船端</span></th>
-                        <td>落實垃圾分類蒐集、處置與記錄，並詳實登載於《垃圾紀錄簿》。</td>
-                      </tr>
-                      <tr>
-                        <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_73.png" alt="" width="38" height="38"></span><span>公司端</span></th>
-                        <td>透過不定期抽檢及年度回報監控合規。</td>
-                      </tr>
-                      <tr>
-                        <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_99.png" alt="" width="38" height="38"></span><span>正德資產公司</span></th>
-                        <td>廢棄物主要來自工地拆除與施工，包含廢棄土、泥砂、石塊、磚瓦及混凝土塊，皆委由合格清運廠商處理，嚴禁隨意棄置。</td>
-                      </tr>
-                      <tr>
-                        <th scope="row"><span class="text-icon"><img src="img/icon/icon_240x240_91.png" alt="" width="38" height="38"></span><span>持續強化</span></th>
-                        <td>持續推動廢棄物減量、分類與回收，確保工地噪音、廢棄物等不影響當地社區，降低營運對環境的衝擊。</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-            <div class="note-bar mt-4">
-              <span class="text-icon"><img src="img/icon/icon_240x240_118.png" alt="" width="38" height="38"></span>
-              <p class="mb-0">2025 年度船端與辦公大樓皆無產生有害廢棄物，非有害廢棄物如下表：</p>
-            </div>
-          </div>
-          <div class="photo-frame deep-blue p-md-5 p-4 bg-white mt-4">
-            <h5 class="h5-title mb-4"><span></span>船端產生之非有害廢棄物</h5>
+          <!-- 原船端非有害廢棄物表（改為 waste-stack 堆疊橫條＋年度切換，處理方式寫在圖下方與滑鼠提示，js/chart.js）
+          <h5 class="h5-title mb-4"><span></span>船端產生之非有害廢棄物</h5>
             <h3 class="item-title fw-bold color mb-3">現場</h3>
             <div class="perf-table-wrap">
               <table class="perf-table waste-table">
@@ -505,9 +556,30 @@
                 </tbody>
               </table>
             </div>
+          -->
+          <h5 class="h5-title mt-5 mb-4"><span></span>辦公大樓產生之非有害廢棄物</h5>
+          <ul class="chart-legend list-unstyled">
+            <li><span class="is-theme"></span>2024年</li>
+            <li><span class="is-orange"></span>2025年</li>
+            <li class="chart-legend-note">廢棄物的產生(噸)</li>
+          </ul>
+          <div class="chart-card bg-white">
+            <h3 class="item-title fw-bold color mb-2">現場</h3>
+            <p class="mini-note">處理方式：其他回收作業（2024年辦公桌椅/屏風：–）</p>
+            <div class="waste-bar is-short" data-unit="噸"
+              data-items="紙張/便當盒|塑膠瓶罐|玻璃瓶|電腦及相關週邊|辦公桌椅/屏風"
+              data-a="0.65,0.25,0.06,0.10,0.05" data-a-labels="0.65|0.25|0.06|0.10|0.05" data-a-ways="其他回收作業|其他回收作業|其他回收作業|其他回收作業|–"
+              data-b="0.70,0.28,0.15,0.15,0.05" data-b-labels="0.70|0.28|0.15|0.15|0.05" data-b-ways="其他回收作業|其他回收作業|其他回收作業|其他回收作業|其他回收作業"></div>
+            <div class="waste-note">
+              <span class="flex-shrink-0">說明：</span>
+              <ol class="mb-0">
+                <li>辦公室 2025 年汰換筆電及螢幕</li>
+                <li>員工人數增加午餐便當盒及相關使用增加</li>
+              </ol>
+            </div>
           </div>
-          <div class="photo-frame deep-blue p-md-5 p-4 bg-white mt-4">
-            <h5 class="h5-title mb-4"><span></span>辦公大樓產生之非有害廢棄物</h5>
+          <!-- 原辦公大樓非有害廢棄物表（改為 waste-bar 圖表，js/chart.js）
+          <h5 class="h5-title mb-4"><span></span>辦公大樓產生之非有害廢棄物</h5>
             <h3 class="item-title fw-bold color mb-3">現場</h3>
             <div class="perf-table-wrap">
               <table class="perf-table waste-table">
@@ -562,15 +634,8 @@
                   </tr>
                 </tbody>
               </table>
-              <div class="d-flex mt-3">
-                <span class="flex-shrink-0">說明：</span>
-                <ol class="mb-0">
-                  <li>辦公室 2025 年汰換筆電及螢幕</li>
-                  <li>員工人數增加午餐便當盒及相關使用增加</li>
-                </ol>
               </div>
-            </div>
-          </div>
+          -->
         </div>
       </div>
     </section>
@@ -1197,7 +1262,9 @@
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/chart.js"></script>
 
 </body>
 </html>

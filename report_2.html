@@ -266,114 +266,191 @@
               </li>
             </ul>
           </div>
-          <div>
-            <p class="perf-unit mb-4">單位 : 新台幣仟元 ( 除每股盈餘為新台幣元外 )</p>
-            <div class="perf-table-wrap">
-              <table class="perf-table">
-                <thead>
-                  <tr>
-                    <th scope="col">項目 / 年度</th>
-                    <th scope="col">2023</th>
-                    <th scope="col">2024</th>
-                    <th scope="col">2025</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">營業收入</th>
-                    <td>1,337,660</td>
-                    <td>1,654,400</td>
-                    <td>2,367,772</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">營業毛利</th>
-                    <td>610,234</td>
-                    <td>761,990</td>
-                    <td>984,277</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">營業利益</th>
-                    <td>512,396</td>
-                    <td>676,069</td>
-                    <td>850,544</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">營業外收入及支出</th>
-                    <td>6,635</td>
-                    <td>(70,354)</td>
-                    <td>(139,022)</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">稅前淨利</th>
-                    <td>519,031</td>
-                    <td>605,715</td>
-                    <td>711,522</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">本期稅後淨利</th>
-                    <td>424,402</td>
-                    <td>582,807</td>
-                    <td>678,521</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">本期綜合損益總額</th>
-                    <td>406,795</td>
-                    <td>1,037,795</td>
-                    <td>371,717</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">負債總計</th>
-                    <td>2,730,305</td>
-                    <td>4,196,182</td>
-                    <td>6,223,071</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">權益總計</th>
-                    <td>6,202,780</td>
-                    <td>8,041,373</td>
-                    <td>8,818,978</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">每股盈餘</th>
-                    <td>1.69</td>
-                    <td>1.92</td>
-                    <td>2.01</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">股利</th>
-                    <td>148,786</td>
-                    <td>156,271</td>
-                    <td>165,167</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">員工薪資（含員工福利）</th>
-                    <td>301,578</td>
-                    <td>379,194</td>
-                    <td>448,913</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">支付政府的款項</th>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">社區投資</th>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- content2 -->
+    <!-- content1-2：財務資訊（灰底；損益分組長條、負債／權益堆疊、每股盈餘折線，js/chart.js；其餘項目 .fin-table） -->
+    <section class="bg-gray">
+      <div class="container">
+        <div class="sec-padding">
+          <p class="perf-unit mb-4">單位 : 新台幣仟元 ( 除每股盈餘為新台幣元外 )</p>
+          <div class="row g-4">
+            <div class="col-xl-7">
+              <div class="chart-card bg-white h-100">
+                <ul class="chart-legend list-unstyled">
+                  <li><span class="is-theme"></span>2023</li>
+                  <li><span class="is-theme"></span>2024</li>
+                  <li><span class="is-orange"></span>2025</li>
+                </ul>
+                <div class="fin-chart is-pl" data-fin="pl"></div>
+              </div>
+            </div>
+            <div class="col-xl-5">
+              <div class="d-flex flex-column gap-4 h-100">
+                <div class="chart-card bg-white">
+                  <ul class="chart-legend list-unstyled">
+                    <li><span class="is-blue"></span>負債總計</li>
+                    <li><span class="is-theme"></span>權益總計</li>
+                  </ul>
+                  <div class="fin-chart is-bs" data-fin="bs"></div>
+                </div>
+                <div class="chart-card bg-white flex-fill">
+                  <h3 class="pay-title">每股盈餘</h3>
+                  <div class="fin-chart is-eps" data-fin="eps"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="chart-card bg-white">
+                <div class="table-responsive">
+                  <table class="fin-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">項目 / 年度</th>
+                        <th scope="col" class="font-en">2023</th>
+                        <th scope="col" class="font-en">2024</th>
+                        <th scope="col" class="font-en">2025</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">營業外收入及支出</th>
+                        <td data-year="2023" class="font-en">6,635</td><td data-year="2024" class="font-en">(70,354)</td><td data-year="2025" class="font-en">(139,022)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">本期綜合損益總額</th>
+                        <td data-year="2023" class="font-en">406,795</td><td data-year="2024" class="font-en">1,037,795</td><td data-year="2025" class="font-en">371,717</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">股利</th>
+                        <td data-year="2023" class="font-en">148,786</td><td data-year="2024" class="font-en">156,271</td><td data-year="2025" class="font-en">165,167</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">員工薪資（含員工福利）</th>
+                        <td data-year="2023" class="font-en">301,578</td><td data-year="2024" class="font-en">379,194</td><td data-year="2025" class="font-en">448,913</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">支付政府的款項</th>
+                        <td data-year="2023" class="font-en">0</td><td data-year="2024" class="font-en">0</td><td data-year="2025" class="font-en">0</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">社區投資</th>
+                        <td data-year="2023" class="font-en">0</td><td data-year="2024" class="font-en">0</td><td data-year="2025" class="font-en">0</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 原財務資訊表（損益五項→fin-chart pl、負債／權益→fin-chart bs、每股盈餘→fin-chart eps，其餘六項→.fin-table）
+          <div class="perf-table-wrap">
+            <table class="perf-table">
+              <thead>
+                <tr>
+                  <th scope="col">項目 / 年度</th>
+                  <th scope="col">2023</th>
+                  <th scope="col">2024</th>
+                  <th scope="col">2025</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">營業收入</th>
+                  <td>1,337,660</td>
+                  <td>1,654,400</td>
+                  <td>2,367,772</td>
+                </tr>
+                <tr>
+                  <th scope="row">營業毛利</th>
+                  <td>610,234</td>
+                  <td>761,990</td>
+                  <td>984,277</td>
+                </tr>
+                <tr>
+                  <th scope="row">營業利益</th>
+                  <td>512,396</td>
+                  <td>676,069</td>
+                  <td>850,544</td>
+                </tr>
+                <tr>
+                  <th scope="row">營業外收入及支出</th>
+                  <td>6,635</td>
+                  <td>(70,354)</td>
+                  <td>(139,022)</td>
+                </tr>
+                <tr>
+                  <th scope="row">稅前淨利</th>
+                  <td>519,031</td>
+                  <td>605,715</td>
+                  <td>711,522</td>
+                </tr>
+                <tr>
+                  <th scope="row">本期稅後淨利</th>
+                  <td>424,402</td>
+                  <td>582,807</td>
+                  <td>678,521</td>
+                </tr>
+                <tr>
+                  <th scope="row">本期綜合損益總額</th>
+                  <td>406,795</td>
+                  <td>1,037,795</td>
+                  <td>371,717</td>
+                </tr>
+                <tr>
+                  <th scope="row">負債總計</th>
+                  <td>2,730,305</td>
+                  <td>4,196,182</td>
+                  <td>6,223,071</td>
+                </tr>
+                <tr>
+                  <th scope="row">權益總計</th>
+                  <td>6,202,780</td>
+                  <td>8,041,373</td>
+                  <td>8,818,978</td>
+                </tr>
+                <tr>
+                  <th scope="row">每股盈餘</th>
+                  <td>1.69</td>
+                  <td>1.92</td>
+                  <td>2.01</td>
+                </tr>
+                <tr>
+                  <th scope="row">股利</th>
+                  <td>148,786</td>
+                  <td>156,271</td>
+                  <td>165,167</td>
+                </tr>
+                <tr>
+                  <th scope="row">員工薪資（含員工福利）</th>
+                  <td>301,578</td>
+                  <td>379,194</td>
+                  <td>448,913</td>
+                </tr>
+                <tr>
+                  <th scope="row">支付政府的款項</th>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">社區投資</th>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- content2：稅務政策（白底） -->
     <section>
-      <div class="bg-gray">
+      <div>
         <div class="sec-padding">
           <div class="container">
             <div class="row mg-4 mb-md-5">
@@ -400,7 +477,7 @@
                 </ol>
               </div>
               <div class="col-lg-5 mt-4 mt-lg-0">
-                <img src="img/tax_960x580.jpg" alt="size_960x580" class="tax-img w-100 h-100 object-fit-cover">
+                <img src="img/tax_960x580.jpg" alt="size_960x580" class="tax-img w-100 h-100 object-fit-cover is-round">
               </div>
             </div>
           </div>
@@ -408,8 +485,8 @@
       </div>
     </section>
 
-    <!-- content3 -->
-    <section>
+    <!-- content3：外部協會（灰底） -->
+    <section class="bg-gray">
       <div class="sec-padding">
         <div class="container">
           <div class="member mb-4 mb-md-5">
@@ -426,6 +503,42 @@
               <p class="des mb-0">本公司積極參與外部組織，掌握永續經營、航運安全與保險、環保法規及船員權益等最新趨勢，適時調整永續策略，提升推動成效。</p>
             </div>
           </div>
+          <ul class="assoc-cards list-unstyled mb-0">
+            <li class="assoc-card">
+              <p class="assoc-tier">理事</p>
+              <p class="mb-0">高雄市國際輪船商業同業公會</p>
+            </li>
+            <li class="assoc-card">
+              <p class="assoc-tier">會員</p>
+              <div class="assoc-cols">
+                <ul class="assoc-list list-unstyled">
+                  <li>中華海員總工會</li>
+                  <li>馬紹爾船舶註冊</li>
+                  <li>The International Maritime Employers’ Council (IMEC)</li>
+                  <li>The International Bargaining Forum (IBF)</li>
+                </ul>
+                <ul class="assoc-list list-unstyled">
+                  <li>英商勞氏檢驗 ( 股 ) 公司 (Lloyd'sRegister Quality Assurance,LRQA)</li>
+                  <li>高雄市大高雄不動產公會</li>
+                  <li>屏東縣不動產公會</li>
+                </ul>
+              </div>
+            </li>
+            <li class="assoc-card">
+              <p class="assoc-tier">成員</p>
+              <div class="assoc-cols">
+                <ul class="assoc-list list-unstyled">
+                  <li>日本海事協會（Nippon Kaiji Kyokai, NK）</li>
+                  <li>日本船主責任相互保險組合（The Japan Ship Owners’ Mutual Protection &amp; Indemnity Association)</li>
+                </ul>
+                <ul class="assoc-list list-unstyled">
+                  <li>Steamship Mutual Management (Hong Kong) Limited</li>
+                  <li>Mitsui Sumitomo Insurance Co.， Ltd.</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+          <!-- 原外部協會表（改為 .assoc-card，會員資格→左側標籤、公協學會名稱→右側清單）
           <div class="perf-table-wrap">
             <table class="perf-table assoc-table">
               <thead>
@@ -475,6 +588,7 @@
               </tbody>
             </table>
           </div>
+          -->
         </div>
       </div>
     </section>

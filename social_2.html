@@ -214,7 +214,7 @@
     <section>
       <div class="container">
         <div class="sec-padding">
-          <div class="pic-row mb-5">
+          <div class="pic-row is-reverse mb-5">
             <div class="pic-img">
               <img src="img/images_061.jpg" alt="員工權益福利" width="600" height="350" loading="lazy">
             </div>
@@ -292,6 +292,39 @@
             </div>
           </div>
           <div class="mt-4 mt-md-5">
+            <h5 class="h5-title mb-4"><span></span>非擔任主管職務之全時員工薪資資訊</h5>
+            <div class="row g-4">
+              <div class="col-xl-3 col-md-6">
+                <div class="pay-card">
+                  <h3 class="pay-title">全時員工人數<small>（人）</small></h3>
+                  <p class="pay-diff">2025 年較前一年度<b class="font-en">+13.64%</b></p>
+                  <div class="pay-bar" data-pay="count"></div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="pay-card">
+                  <h3 class="pay-title">薪資總額<small>（仟元）</small></h3>
+                  <p class="pay-diff">2025 年較前一年度<b class="font-en">+15.98%</b></p>
+                  <div class="pay-bar" data-pay="total"></div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="pay-card">
+                  <h3 class="pay-title">薪資平均數<small>（仟元）</small></h3>
+                  <p class="pay-diff">2025 年較前一年度<b class="font-en">+2.13%</b></p>
+                  <div class="pay-bar" data-pay="avg"></div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="pay-card">
+                  <h3 class="pay-title">薪資中位數<small>（仟元）</small></h3>
+                  <p class="pay-diff">2025 年較前一年度<b class="font-en">+0.22%</b></p>
+                  <div class="pay-bar" data-pay="median"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 原非擔任主管職務之全時員工薪資表（改為 pay-bar 圖表，js/chart.js）
             <div class="perf-table-wrap">
               <table class="perf-table">
                 <thead>
@@ -333,7 +366,7 @@
                     <td>+0.22</td>
                   </tr>
                 </tbody>
-                <!-- <tbody>
+                <tbody>
                   <tr>
                     <td colspan="5" class="text-start text-wrap bg-transparent">
                       <div class="d-flex">
@@ -347,10 +380,10 @@
                       </div>
                     </td>
                   </tr>
-                </tbody> -->
+                </tbody>
               </table>
             </div>
-          </div>
+          -->
         </div>
       </div>
     </section>
@@ -417,7 +450,7 @@
             <span class="text-icon"><img src="img/icon/icon_240x240_58.png" alt="" width="38" height="38"></span>
             <p class="mb-0">除了以上提及之福利，本公司也不定期參與公益福利團體舉辦各式活動，除增進同仁間互動頻率與情誼，建立一個快樂和諧及關懷社會的工作職場，有助提升員工向心力及生產力。</p>
           </div>
-          <div class="photo-frame p-md-5 p-4 mt-4">
+          <div class="photo-frame bg-white p-md-5 p-4 mt-4">
             <div class="row gy-4">
               <div class="col-sm-3">
                 <img src="img/photo/photo_1.jpg" alt="聖誕節交換禮物" class="w-100">
@@ -453,7 +486,8 @@
               </div>
             </div>
           </div>
-          <div class="mt-5">
+          <div class="survey-box bg-white is-round mt-5">
+            <div>
             <h5 class="h5-title mb-3"><span></span>員工滿意度調查</h5>
             <p class="text-justify">為體現對員工的關懷與尊重，本公司於 2025 年進行員工滿意度調查，了解同仁對公司各方面的感受與看法，作為打造友善、多元職場及提升組織效能的依據，讓同仁在優質的工作舞台發揮所長，與企業共同成長。</p>
           </div>
@@ -509,6 +543,7 @@
               </div>
             </div>
           </div>
+          </div>
         </div>
       </div>
     </section>
@@ -518,7 +553,7 @@
       <div class="sec-padding">
         <div class="container">
           <h2 class="h2-title text-center mb-4"><span>育嬰</span>留停執行</h2>
-          <div class="exec-photo">
+          <div class="exec-photo is-reverse">
             <div class="exec-photo-img">
               <img src="img/images_035.jpg" alt="嬰兒小手握著大人手指" width="600" height="519" loading="lazy">
             </div>
@@ -539,6 +574,231 @@
           </div>
           <p class="text-justify">近三年申請育嬰假情形如下：</p>
           <div class="mt-4">
+            <div class="stake-bar is-wide">
+              <span class="stake-label">年度</span>
+              <div class="stake-nav">
+                <button type="button" class="stake-arrow stake-prev" aria-label="上一個"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <div class="swiper stake-swiper">
+                  <div class="swiper-wrapper" role="tablist">
+                    <button type="button" class="swiper-slide stake-tab is-active" id="leaveTab2023" role="tab" aria-selected="true" aria-controls="leavePanel2023">2023</button>
+                    <button type="button" class="swiper-slide stake-tab" id="leaveTab2024" role="tab" aria-selected="false" aria-controls="leavePanel2024">2024</button>
+                    <button type="button" class="swiper-slide stake-tab" id="leaveTab2025" role="tab" aria-selected="false" aria-controls="leavePanel2025">2025</button>
+                  </div>
+                </div>
+                <button type="button" class="stake-arrow stake-next" aria-label="下一個"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="stake-panels is-compact">
+                <div class="stake-panel is-active" id="leavePanel2023" role="tabpanel" aria-labelledby="leaveTab2023">
+                  <div class="perf-table-wrap">
+                    <table class="perf-table hire-table parental-year tint-table is-purple">
+                      <thead>
+                        <tr>
+                          <th scope="col">年度</th>
+                          <th scope="colgroup" colspan="3">2023</th>
+                        </tr>
+                        <tr>
+                          <th scope="col">項目\性別</th>
+                          <th scope="col">男性</th>
+                          <th scope="col">女性</th>
+                          <th scope="col">合計</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">符合育嬰留停申請資格人數A</th>
+                          <td>2</td>
+                          <td>3</td>
+                          <td>5</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度實際申請育嬰留停人數B</th>
+                          <td>–</td>
+                          <td>1</td>
+                          <td>1</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停應復職人數C</th>
+                          <td>–</td>
+                          <td>1</td>
+                          <td>1</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停實際復職人數D</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">前一年度育嬰留停實際復職人數E</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">前一年度育嬰留停復職後持續工作一年人數F</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                      </tbody>
+                      <tbody>
+                        <tr>
+                          <th scope="row">當年度育嬰留停復職率%(D/C)</th>
+                          <td colspan="3">–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停留任率%(F/E)</th>
+                          <td colspan="3">–</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="stake-panel" id="leavePanel2024" role="tabpanel" aria-labelledby="leaveTab2024" hidden>
+                  <div class="perf-table-wrap">
+                    <table class="perf-table hire-table parental-year tint-table is-teal">
+                      <thead>
+                        <tr>
+                          <th scope="col">年度</th>
+                          <th scope="colgroup" colspan="3">2024</th>
+                        </tr>
+                        <tr>
+                          <th scope="col">項目\性別</th>
+                          <th scope="col">男性</th>
+                          <th scope="col">女性</th>
+                          <th scope="col">合計</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">符合育嬰留停申請資格人數A</th>
+                          <td>2</td>
+                          <td>4</td>
+                          <td>6</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度實際申請育嬰留停人數B</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停應復職人數C</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停實際復職人數D</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">前一年度育嬰留停實際復職人數E</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">前一年度育嬰留停復職後持續工作一年人數F</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                      </tbody>
+                      <tbody>
+                        <tr>
+                          <th scope="row">當年度育嬰留停復職率%(D/C)</th>
+                          <td colspan="3">–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停留任率%(F/E)</th>
+                          <td colspan="3">–</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="stake-panel" id="leavePanel2025" role="tabpanel" aria-labelledby="leaveTab2025" hidden>
+                  <div class="perf-table-wrap">
+                    <table class="perf-table hire-table parental-year">
+                      <thead>
+                        <tr>
+                          <th scope="col">年度</th>
+                          <th scope="colgroup" colspan="3">2025</th>
+                        </tr>
+                        <tr>
+                          <th scope="col">項目\性別</th>
+                          <th scope="col">男性</th>
+                          <th scope="col">女性</th>
+                          <th scope="col">合計</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">符合育嬰留停申請資格人數A</th>
+                          <td>2</td>
+                          <td>2</td>
+                          <td>4</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度實際申請育嬰留停人數B</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停應復職人數C</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停實際復職人數D</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">前一年度育嬰留停實際復職人數E</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">前一年度育嬰留停復職後持續工作一年人數F</th>
+                          <td>–</td>
+                          <td>–</td>
+                          <td>–</td>
+                        </tr>
+                      </tbody>
+                      <tbody>
+                        <tr>
+                          <th scope="row">當年度育嬰留停復職率%(D/C)</th>
+                          <td colspan="3">–</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">當年度育嬰留停留任率%(F/E)</th>
+                          <td colspan="3">–</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              <div class="calc-note">
+                <p class="mb-1 fw-bold">計算方式：</p>
+                <ul class="list-unstyled mb-0">
+                  <li>應復職人數=育嬰留職停薪預計於該年度復職人數</li>
+                  <li>復職率=實際申請育嬰留停人數/符合育嬰留停申請資格人數(B/A)</li>
+                  <li>2025年留任人數=2025年實際復職人員且2025/12/31仍在職人數</li>
+                  <li>2025年留任率=(2025年留任人數/2025年實際復職人數)× 100%</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- 原近三年育嬰留停表（改為年度頁籤，每年一張）
             <div class="perf-table-wrap">
               <table class="perf-table parental-table">
                 <thead>
@@ -664,7 +924,7 @@
                 </tbody>
               </table>
             </div>
-          </div>
+          -->
         </div>
       </div>
     </section>
@@ -683,7 +943,7 @@
               </div>
             </div>
             <div class="col-lg-6 mt-4 mt-lg-0">
-              <img src="img/social_960x480_1.jpg" alt="size_960x480" class="w-100 h-100 object-fit-cover">
+              <img src="img/social_960x480_1.jpg" alt="size_960x480" class="w-100 h-100 object-fit-cover is-round">
             </div>
           </div> 
           <div class="mt-4">
@@ -788,7 +1048,7 @@
                 </div>
               </div>
               <div class="col-xl-8 mt-4 mt-xl-0">
-                <div class="bg-white p-md-5 p-4 h-100">
+                <div class="bg-white is-round p-md-5 p-4 h-100">
                   <p class="text-justify mb-4">正德海運制定人權政策，識別各界重視的主要人權議題並盤點內部制度，預防人權風險事件發生；並定期評估調整政策、追蹤行動方案，確保人權管理有效落實、減緩衝擊。</p>
                   <p class="text-justify mb-4">為落實人權制度之保障，本公司明定《人事工作守則》、《工作場所性騷擾防治措施、申訴及懲戒辦法》與《誠信經營守則》等內部規範，並建置獨立申訴流程、檢舉信箱及專線，提供同仁及外部利害關係人暢通且受保護之溝通管道。</p>
                   <p class="text-justify">經濟部「臺灣企業供應鏈尊重人權方案」要求合併營收達新台幣 500 億元以上之上市櫃製造業，自 2026 年起執行人權盡職調查（HRDD）並揭露於永續報告書。本公司 2025 年因大量招募專業人才，除辦理就業無歧視教育訓練外，更深入各單位訪查，結果顯示 2025 年度全體營運及招募流程皆無違反《勞動基準法》及《就業服務法》之情事，亦未收到任何職場歧視、不法侵害或違反人權之檢舉案件。</p>
@@ -853,7 +1113,7 @@
           </div>
           <div class="row mt-0 g-4">
             <div class="col-lg-7">
-              <div class="bg-gray p-md-5 p-4 h-100">
+              <div class="bg-gray is-round p-md-5 p-4 h-100">
                 <div class="support-head mb-4">
                   <span class="support-icon"><img src="img/icon/icon_240x240_64.png" alt="" width="48" height="48"></span>
                   <div>
@@ -882,7 +1142,7 @@
               </div>
             </div>
             <div class="col-lg-5">
-              <div class="bg-gray p-md-5 p-4 h-100">
+              <div class="bg-gray is-round p-md-5 p-4 h-100">
                 <h3 class="item-title fw-bold color mb-2">季關懷</h3>
                 <p class="text-justify mb-4">每年 3 月、6 月、9 月、12 月，透過季關懷，詢問船端是否有需要協助。</p>
                 <ol class="care-steps list-unstyled">
@@ -910,19 +1170,23 @@
           </div>
           <div class="mt-4">
             <h5 class="h5-title mb-3"><span></span>船員申訴流程圖</h5>
-            <div class="border p-4">
+            <div class="border is-round p-4">
               <img src="img/position_4.png" alt="船員申訴流程圖">
             </div>
           </div>
         </div>
       </div>
-      <div class="sec-padding pt-0">
+    </section>
+
+    <!-- content5-2：支持結社自由（灰底） -->
+    <section class="bg-gray">
+      <div class="sec-padding">
         <div class="container">
           <h2 class="h2-title text-center mb-4"><span>支持</span>結社自由</h2>
           <p class="text-justify mb-4">正德海運尊重員工於法律上所賦予之集會結社自由與權利，並致力於提供暢通的勞資溝通管道，包括勞資會議、職業安全衛生委員會議等；</p>
           <div class="row gy-4">
             <div class="col-lg-6">
-              <div class="fuel-card is-gray">
+              <div class="fuel-card">
                 <span class="text-icon"><img src="img/icon/icon_240x240_59.png" alt="" width="38" height="38"></span>
                 <div class="fuel-txt">
                   <h3 class="item-title color">勞資會議</h3>
@@ -931,7 +1195,7 @@
               </div>
             </div>
             <div class="col-lg-6">
-              <div class="fuel-card is-gray">
+              <div class="fuel-card">
                 <span class="text-icon"><img src="img/icon/icon_240x240_57.png" alt="" width="38" height="38"></span>
                 <div class="fuel-txt">
                   <h3 class="item-title color">動員月會</h3>
@@ -940,7 +1204,7 @@
               </div>
             </div>
             <div class="col-lg-6">
-              <div class="fuel-card is-gray">
+              <div class="fuel-card">
                 <span class="text-icon"><img src="img/icon/icon_240x240_64.png" alt="" width="38" height="38"></span>
                 <div class="fuel-txt">
                   <h3 class="item-title color">申訴管道</h3>
@@ -949,7 +1213,7 @@
               </div>
             </div>
             <div class="col-lg-6">
-              <div class="fuel-card is-gray">
+              <div class="fuel-card">
                 <span class="text-icon"><img src="img/icon/icon_240x240_101.png" alt="" width="38" height="38"></span>
                 <div class="fuel-txt">
                   <h3 class="item-title color">再申訴或複議</h3>
@@ -961,19 +1225,24 @@
           <p class="text-justify my-4">以期能整合所有資源，戮力齊心，朝向共同追求的目標。</p>
           <p class="text-justify mb-4">本公司目前尚無工會組織，因此未有員工簽署集體協議；正德海運於在船員的雇用契約中提及現用的團體協約屬於船員雇用契約的一部分。</p>
           <p class="text-justify mb-4">爭取合理的工作環境、權益與發展，對於協助企業經營平衡發展，擴大企業在社會參與上的層面與深度，都頗有助益，為促進同仁情感融合、厚植職場活力，公司全力支持同仁依個人興趣自組社團，並提供相應資源與協助。</p>
-          <p class="text-justify">在公司積極推廣下，內部運動風氣盛行，2022 年成立瑜珈社、2024 年底成立羽球社；基層同仁、高階主管與董事長皆一同參與，展現「由上而下、全員齊心」的健康職場文化。</p>
-          <div class="mt-4 photo-frame p-md-5 p-4">
+          <!-- 社團：說明文字＋羽球社、瑜珈社照片，一排三欄 -->
+          <div class="row gy-4 align-items-center">
+            <div class="col-lg-4">
+              <p class="text-justify mb-0">在公司積極推廣下，內部運動風氣盛行，2022 年成立瑜珈社、2024 年底成立羽球社；基層同仁、高階主管與董事長皆一同參與，展現「由上而下、全員齊心」的健康職場文化。</p>
+            </div>
+            <div class="col-lg-4 col-sm-6">
+              <img src="img/photo/photo_14.jpg" alt="羽球社" class="w-100 is-round">
+              <p class="mt-1 mb-0">羽球社</p>
+            </div>
+            <div class="col-lg-4 col-sm-6">
+              <img src="img/photo/photo_15.jpg" alt="瑜珈社" class="w-100 is-round">
+              <p class="mt-1 mb-0">瑜珈社</p>
+            </div>
+          </div>
+          <div class="mt-4 mt-md-5 photo-frame bg-white p-md-5 p-4">
             <p class="text-justify mb-3">本公司一向注重船員身心健康，正常時間除提供育樂設備也鼓勵利用閒暇時間舉辦健康活動或運動。</p>
             <p class="text-justify">本公司為促進船員身心健康，並發展聯合國永續目標 3.8，船隊自辦的康樂活動，包括足球比賽、射箭等，2025 年度共計 14 場。</p>
             <div class="row gy-4">
-              <div class="col-sm-6">
-                <img src="img/photo/photo_14.jpg" alt="羽球社" class="w-100">
-                <p class="mt-1">羽球社</p>
-              </div>
-              <div class="col-sm-6">
-                <img src="img/photo/photo_15.jpg" alt="瑜珈社" class="w-100">
-                <p class="mt-1">瑜珈社</p>
-              </div>
               <div class="col-12">
                 <div class="row gy-2">
                   <div class="col-sm-4">
@@ -1013,7 +1282,7 @@
     </section>
 
     <!-- content7 -->
-    <section class="bg-gray">
+    <section>
       <div class="sec-padding">
         <div class="container">
           <h2 class="h2-title text-center mb-4"><span>人權政策及</span>性別平等政策</h2>
@@ -1087,7 +1356,7 @@
     </section>
 
     <!-- content8 -->
-    <section>
+    <section class="bg-gray">
       <div class="sec-padding">
         <div class="container">
           <h2 class="h2-title mb-4"><span>員工福利措施</span>.退休制度.薪酬</h2>
@@ -1115,7 +1384,7 @@
     </section>
 
     <!-- content9 -->
-    <section class="bg-gray">
+    <section>
       <div class="sec-padding">
         <div class="container">
           <h2 class="h2-title mb-4 text-center"><span>員工滿意度</span>調查報告</h2>

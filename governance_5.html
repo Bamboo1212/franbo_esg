@@ -276,93 +276,151 @@
               </div>
             </div>
           </div>
-          <figure class="pic-wide is-flat">
+          <figure class="pic-wide is-flat mb-0">
             <img src="img/images_054.jpg" alt="航行中的散裝船" width="1920" height="400" loading="lazy">
             <figcaption class="pic-cap">
               <span class="pic-cap-en font-en">Fleet Safety</span>
               <span class="pic-cap-text">遵循國際公約，守護每一段航程</span>
             </figcaption>
           </figure>
-          <div>
-            <h5 class="h5-title mb-4"><span></span>2025年船舶稽核 / 檢查類別統計表：</h5>
-            <div class="perf-table-wrap">
-              <table class="perf-table audit-table">
-                <colgroup>
-                  <col class="is-type">
-                  <col>
-                  <col>
-                  <col>
-                  <col class="is-note">
-                </colgroup>
-                <thead>
-                  <tr>
-                    <th scope="col" rowspan="2">稽核/<br>檢查類別</th>
-                    <th scope="colgroup">2024年</th>
-                    <th scope="colgroup" colspan="3">2025年</th>
-                  </tr>
-                  <tr>
-                    <th scope="col">件數</th>
-                    <th scope="col">件數</th>
-                    <th scope="col">不合格項目</th>
-                    <th scope="col">說明</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">PSC</th>
-                    <td>29</td>
-                    <td>39</td>
-                    <td>50</td>
-                    <td rowspan="4">
-                      <ul class="assoc-list list-unstyled">
-                        <li>
-                          <div>
-                            <strong class="d-block">PSC缺失說明 (已改善完畢)</strong>
-                            Code 10/17 46件<br>Other code 4 件
-                          </div>
-                        </li>
-                        <li>
-                          <div>
-                            <strong class="d-block">外部壓力激增</strong>
-                            PSC 缺失總數增長顯著，反映全球港口國監督標準日益嚴苛，對船舶硬體與紀錄完整性要求更高。
-                          </div>
-                        </li>
-                        <li>
-                          <div>
-                            <strong class="d-block">自查力度強化</strong>
-                            內部稽核缺失數上升，體現公司落實「高標準自查」策略，主動挖掘並在外部檢查前修正潛在隱患。
-                          </div>
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Flag ASI</th>
-                    <td>11</td>
-                    <td>14</td>
-                    <td>9</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">外部稽核</th>
-                    <td>4</td>
-                    <td>6</td>
-                    <td>5</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">內部稽核</th>
-                    <td>11</td>
-                    <td>14</td>
-                    <td>75</td>
-                  </tr>
-                </tbody>
-              </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- content2：船舶稽核／檢查類別統計（灰底，圖表） -->
+    <section class="bg-gray">
+      <div class="sec-padding">
+        <div class="container">
+          <h5 class="h5-title mb-4"><span></span>2025年船舶稽核 / 檢查類別統計表：</h5>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="chart-card bg-white h-100">
+                <h3 class="pay-title">件數</h3>
+                <ul class="chart-legend list-unstyled">
+                  <li><span class="is-theme"></span>2024年</li>
+                  <li><span class="is-orange"></span>2025年</li>
+                </ul>
+                <div class="audit-bar" data-audit="count"></div>
+              </div>
             </div>
-            <div class="note-bar mt-4">
-              <span class="text-icon"><img src="img/icon/icon_240x240_118.png" alt="" width="38" height="38"></span>
-              <p class="mb-0">2025 年沒有因 PSC 稽核缺失造成船舶滯留事件</p>
+            <div class="col-lg-6">
+              <div class="chart-card bg-white h-100">
+                <h3 class="pay-title">不合格項目</h3>
+                <ul class="chart-legend list-unstyled">
+                  <li><span class="is-orange"></span>2025年</li>
+                </ul>
+                <div class="audit-bar" data-audit="ng"></div>
+              </div>
             </div>
           </div>
-          <div class="mt-4">
+          <h5 class="h5-title mt-5 mb-4"><span></span>說明</h5>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="pay-card bg-white audit-note">
+                <p class="pay-title">PSC缺失說明 (已改善完畢)</p>
+                <p class="mb-0">Code 10/17 46件<br>Other code 4 件</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="pay-card bg-white audit-note">
+                <p class="pay-title">外部壓力激增</p>
+                <p class="mb-0">PSC 缺失總數增長顯著，反映全球港口國監督標準日益嚴苛，對船舶硬體與紀錄完整性要求更高。</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="pay-card bg-white audit-note">
+                <p class="pay-title">自查力度強化</p>
+                <p class="mb-0">內部稽核缺失數上升，體現公司落實「高標準自查」策略，主動挖掘並在外部檢查前修正潛在隱患。</p>
+              </div>
+            </div>
+          </div>
+          <!-- 原船舶稽核／檢查類別統計表（改為 audit-bar 圖表與說明卡，js/chart.js）
+          <div class="perf-table-wrap">
+            <table class="perf-table audit-table">
+              <colgroup>
+                <col class="is-type">
+                <col>
+                <col>
+                <col>
+                <col class="is-note">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2">稽核/<br>檢查類別</th>
+                  <th scope="colgroup">2024年</th>
+                  <th scope="colgroup" colspan="3">2025年</th>
+                </tr>
+                <tr>
+                  <th scope="col">件數</th>
+                  <th scope="col">件數</th>
+                  <th scope="col">不合格項目</th>
+                  <th scope="col">說明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">PSC</th>
+                  <td>29</td>
+                  <td>39</td>
+                  <td>50</td>
+                  <td rowspan="4">
+                    <ul class="assoc-list list-unstyled">
+                      <li>
+                        <div>
+                          <strong class="d-block">PSC缺失說明 (已改善完畢)</strong>
+                          Code 10/17 46件<br>Other code 4 件
+                        </div>
+                      </li>
+                      <li>
+                        <div>
+                          <strong class="d-block">外部壓力激增</strong>
+                          PSC 缺失總數增長顯著，反映全球港口國監督標準日益嚴苛，對船舶硬體與紀錄完整性要求更高。
+                        </div>
+                      </li>
+                      <li>
+                        <div>
+                          <strong class="d-block">自查力度強化</strong>
+                          內部稽核缺失數上升，體現公司落實「高標準自查」策略，主動挖掘並在外部檢查前修正潛在隱患。
+                        </div>
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Flag ASI</th>
+                  <td>11</td>
+                  <td>14</td>
+                  <td>9</td>
+                </tr>
+                <tr>
+                  <th scope="row">外部稽核</th>
+                  <td>4</td>
+                  <td>6</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <th scope="row">內部稽核</th>
+                  <td>11</td>
+                  <td>14</td>
+                  <td>75</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          -->
+          <div class="note-bar mt-4">
+            <span class="text-icon"><img src="img/icon/icon_240x240_118.png" alt="" width="38" height="38"></span>
+            <p class="mb-0">2025 年沒有因 PSC 稽核缺失造成船舶滯留事件</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- content3：武裝保全、訓練與防護（白底） -->
+    <section>
+      <div class="sec-padding">
+        <div class="container">
+          <div>
             <div class="pic-band mb-4">
               <img src="img/downloadbg_1920x1080.jpg" alt="" class="pic-band-bg" width="1920" height="1080" loading="lazy">
               <p class="pic-band-lead mb-0">針對航行高風險海域，本公司視需要要求租家安排武裝保全人員登船護航，降低船舶遭受海上威脅之風險。</p>
@@ -919,7 +977,9 @@
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/chart.js"></script>
 
 </body>
 </html>

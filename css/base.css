@@ -32,6 +32,9 @@ html {
   --sec-padding: 80px;
   --sec-padding2: 60px;
 
+  /* 第四輪柔化：區塊、照片統一圓角 */
+  --radius: 24px;
+
   --white: #ffffff;
   --black: #333333;
   --theme: #05548D;

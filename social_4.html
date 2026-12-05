@@ -265,14 +265,22 @@
               </div>
             </div>
           </div>
-          <div class="ratio-box mb-5">
+        </div>
+      </div>
+    </section>
+
+    <!-- content4-2：受訓男女比例、人權訓練（照片在右） -->
+    <section class="bg-gray">
+      <div class="sec-padding">
+        <div class="container">
+          <div class="ratio-box bg-white mb-5">
             <p class="mb-3">員工受訓時數男女比例為男 35：女 65。</p>
             <div class="ratio-bar" aria-hidden="true">
               <span class="is-male"><img src="img/icon/icon_240x240_108.png" alt="" width="36" height="36">35</span>
               <span class="is-female"><img src="img/icon/icon_240x240_109.png" alt="" width="36" height="36">65</span>
             </div>
           </div>
-          <div class="exec-photo mb-5">
+          <div class="exec-photo is-reverse">
             <div class="exec-photo-img">
               <img src="img/images_041.jpg" alt="性騷擾防治宣導課程" width="960" height="600" loading="lazy">
             </div>
@@ -290,7 +298,42 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- content4-3：2025 年教育訓練統計圖、課程照片 -->
+    <section>
+      <div class="sec-padding">
+        <div class="container">
           <p class="text-justify mb-4">正德不定期舉辦教育訓練，2025 年統計如下：</p>
+          <!-- 第四輪：圓環＋切換長條（原 4 張小卡；圖例移入長條卡） -->
+          <div class="row g-4 mb-5">
+              <div class="col-lg-4">
+                <div class="pay-card is-pie">
+                  <h3 class="pay-title">總人數<small>（人）</small></h3>
+                  <div class="learn-pie"></div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="pay-card train-card">
+                  <div class="train-head">
+                    <div class="year-chips" role="group" aria-label="切換統計項目">
+                    <button type="button" class="risk-chip" data-metric="hours" aria-pressed="true" aria-controls="learnBar">受訓總時數<small>（小時）</small></button>
+                    <button type="button" class="risk-chip" data-metric="avg" aria-pressed="false" aria-controls="learnBar">平均受訓時數<small>（小時 / 人）</small></button>
+                    <button type="button" class="risk-chip" data-metric="cost" aria-pressed="false" aria-controls="learnBar">受訓費用<small>（元）</small></button>
+                    </div>
+                    <ul class="chart-legend list-unstyled">
+                      <li><span class="is-theme"></span>男性</li>
+                      <li><span class="is-orange"></span>女性</li>
+                      <li class="chart-legend-note">管理職：理級(含)以上</li>
+                    </ul>
+                  </div>
+                  <div class="learn-bar" id="learnBar" data-metric="hours"></div>
+                </div>
+              </div>
+          </div>
+          <!-- 原 2025 年教育訓練統計表（改為 learn-bar 圖表，js/chart.js）
           <div class="perf-table-wrap">
             <table class="perf-table learn-table">
               <thead>
@@ -339,7 +382,34 @@
               </tbody>
             </table>
           </div>
-          <p class="text-justify mt-4">2025 年教育訓練開課數據分布如下：</p>
+          -->
+          <p class="text-justify mb-4">2025 年教育訓練開課數據分布如下：</p>
+          <!-- 第四輪：圓環＋切換長條（原 4 張小卡；圖例移入長條卡） -->
+          <div class="row g-4">
+              <div class="col-lg-4">
+                <div class="pay-card is-pie">
+                  <h3 class="pay-title">各類課程數<small>（占比）</small></h3>
+                  <div class="course-pie"></div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="pay-card train-card">
+                  <div class="train-head">
+                    <div class="year-chips" role="group" aria-label="切換統計項目">
+                    <button type="button" class="risk-chip" data-metric="hours" aria-pressed="true" aria-controls="courseBar">總受訓時數<small>（小時）</small></button>
+                    <button type="button" class="risk-chip" data-metric="count" aria-pressed="false" aria-controls="courseBar">總受訓人數<small>（人）</small></button>
+                    <button type="button" class="risk-chip" data-metric="avg" aria-pressed="false" aria-controls="courseBar">受訓人均時數<small>（小時）</small></button>
+                    </div>
+                    <ul class="chart-legend list-unstyled">
+                      <li><span class="is-theme"></span>主管</li>
+                      <li><span class="is-orange"></span>非主管</li>
+                    </ul>
+                  </div>
+                  <div class="course-bar" id="courseBar" data-metric="hours"></div>
+                </div>
+              </div>
+          </div>
+          <!-- 原 2025 年教育訓練開課數據表（改為 course-pie、course-bar 圖表，js/chart.js）
           <div class="mt-4">
             <div class="perf-table-wrap">
               <table class="perf-table course-table">
@@ -411,40 +481,49 @@
               </table>
             </div>
           </div>
-          <div class="mt-md-5 mt-4 photo-frame p-md-5 p-4 mt-4">
+          -->
+          <div class="mt-md-5 mt-4 photo-frame p-md-5 p-4">
             <div class="row gy-4">
               <div class="col-sm-6 col-md-4">
-                <img src="img/photo/photo_6.jpg" alt="2024 年巿場回顧 &2025 年公司展望" class="w-100">
+                <img src="img/photo/photo_6.jpg" alt="2024 年巿場回顧 &2025 年公司展望" class="w-100 is-round">
                 <p class="mt-1">2024 年巿場回顧 &2025 年公司展望</p>
               </div>
               <div class="col-sm-6 col-md-4">
-                <img src="img/photo/photo_7.jpg" alt="BP Castrol 滑油技術服務合約船隊訓練" class="w-100">
+                <img src="img/photo/photo_7.jpg" alt="BP Castrol 滑油技術服務合約船隊訓練" class="w-100 is-round">
                 <p class="mt-1">BP Castrol 滑油技術服務合約船隊訓練</p>
               </div>
               <div class="col-sm-6 col-md-4">
-                <img src="img/photo/photo_8.jpg" alt="國際海事勞工公約之介紹" class="w-100">
+                <img src="img/photo/photo_8.jpg" alt="國際海事勞工公約之介紹" class="w-100 is-round">
                 <p class="mt-1">國際海事勞工公約之介紹</p>
               </div>
               <div class="col-sm-6 col-md-4">
-                <img src="img/photo/photo_9.jpg" alt="船隊缺失之矯正統計與分析" class="w-100">
+                <img src="img/photo/photo_9.jpg" alt="船隊缺失之矯正統計與分析" class="w-100 is-round">
                 <p class="mt-1">船隊缺失之矯正統計與分析</p>
               </div>
               <div class="col-sm-6 col-md-4">
-                <img src="img/photo/photo_10.jpg" alt="性別平等 & 性騷擾防治宣導" class="w-100">
+                <img src="img/photo/photo_10.jpg" alt="性別平等 & 性騷擾防治宣導" class="w-100 is-round">
                 <p class="mt-1">性別平等 & 性騷擾防治宣導</p>
               </div>
               <div class="col-sm-6 col-md-4">
-                <img src="img/photo/photo_11.jpg" alt="公司治理宣導" class="w-100">
+                <img src="img/photo/photo_11.jpg" alt="公司治理宣導" class="w-100 is-round">
                 <p class="mt-1">公司治理宣導</p>
               </div>
             </div>
           </div>
-          <div class="mt-4 photo-frame p-md-5 p-4">
+        </div>
+      </div>
+    </section>
+
+    <!-- content4-4：船員線上教育訓練 -->
+    <section class="bg-gray">
+      <div class="sec-padding">
+        <div class="container">
+          <div class="photo-frame bg-white p-md-5 p-4">
             <div class="row g-4 g-xl-5 align-items-center">
               <div class="col-lg-5">
                 <div class="crew-pics">
-                  <img src="img/photo/photo_13.jpg" alt="船員線上教育訓練" class="w-100">
-                  <img src="img/photo/photo_12.jpg" alt="船員線上教育訓練" class="w-100">
+                  <img src="img/photo/photo_13.jpg" alt="船員線上教育訓練" class="w-100 is-round">
+                  <img src="img/photo/photo_12.jpg" alt="船員線上教育訓練" class="w-100 is-round">
                 </div>
               </div>
               <div class="col-lg-7">
@@ -465,7 +544,11 @@
           </div>
         </div>
       </div>
-      <div class="sec-padding pt-0">
+    </section>
+
+    <!-- content4-5：公平績效管理制度 -->
+    <section>
+      <div class="sec-padding">
         <div class="container">
           <div class="member mb-4 mb-md-5">
             <div class="member-img">
@@ -1039,7 +1122,9 @@
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/chart.js"></script>
 
 </body>
 </html>

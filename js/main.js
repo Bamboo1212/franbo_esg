@@ -1248,3 +1248,46 @@ if (typeof Fancybox !== 'undefined') {
     onEnter: function () { list.classList.add('is-in'); }
   });
 })();
+
+/* ========== 新造船節能裝置：點船圖標註篩選表格（environment_2） ==========
+   標註 .ship-pin[data-ship] 對應表格列內 .ship-no 的編號；再點一次同一個標註取消篩選 */
+(function () {
+  const table = document.getElementById('equipTable');
+  if (!table) return;
+  const pins = document.querySelectorAll('.ship-pin[data-ship]');
+  const rows = table.querySelectorAll('tbody tr');
+  let current = null;
+
+  function apply(no) {
+    current = no;
+    pins.forEach(function (pin) {
+      pin.setAttribute('aria-pressed', pin.dataset.ship === no ? 'true' : 'false');
+    });
+    table.classList.toggle('is-filtered', no !== null);
+    rows.forEach(function (row) {
+      const mark = row.querySelector('.ship-no');
+      row.classList.toggle('is-hit', no !== null && !!mark && mark.textContent.trim() === no);
+    });
+  }
+
+  pins.forEach(function (pin) {
+    pin.addEventListener('click', function () {
+      apply(current === pin.dataset.ship ? null : pin.dataset.ship);
+    });
+  });
+})();
+
+/* risk-board：風險卡依類別篩選（governance_2），按鈕 data-cate="all" 顯示全部 */
+(function () {
+  document.querySelectorAll('.risk-board').forEach(function (board) {
+    const chips = board.querySelectorAll('.risk-chip');
+    const cards = board.querySelectorAll('.risk-card');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const cate = chip.dataset.cate;
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        cards.forEach(function (card) { card.hidden = cate !== 'all' && card.dataset.cate !== cate; });
+      });
+    });
+  });
+})();

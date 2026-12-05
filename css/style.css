@@ -1615,7 +1615,7 @@
   margin-bottom: 24px;
   padding: 32px 36px;
   background: var(--light-green);
-  border-radius: 0 80px 0 0;
+  border-radius: var(--radius);
 }
 
 .chairman-block.is-gov {
@@ -1866,6 +1866,12 @@
   background: var(--white);
 }
 
+/* 第四輪柔化：標籤、內容格小圓角 */
+.company-item dt,
+.company-item dd {
+  border-radius: 8px;
+}
+
 /* is-single：單欄（governance_3 停租紀錄、social_2 船員心靈輔導專線）
    標籤欄寬取最長標籤（至少 165px），標籤不折行且每列等寬；列本身 display: contents 讓 dt、dd 直接排進 grid */
 .company-info.is-single {
@@ -1918,6 +1924,7 @@
   justify-content: center;
   padding: 8px;
   text-align: center;
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -2768,12 +2775,14 @@
 .policy-img::before {
   content: '';
   position: absolute;
-  top: calc(var(--sec-padding) * -1);
-  bottom: calc(var(--sec-padding) * -1);
+  /* 第四輪：色塊上下各收半個 sec-padding、左側兩角圓角；改淡藍，和下方委員會灰底區分 */
+  top: calc(var(--sec-padding) * -.5);
+  bottom: calc(var(--sec-padding) * -.5);
   left: 52%;
   z-index: -1;
   width: 100vw;
-  background: var(--gray);
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--light-blue);
 }
 
 .policy-img img {
@@ -2789,29 +2798,10 @@
 .committee {
   position: relative;
   isolation: isolate;
-  color: var(--white);
-  background: var(--theme);
+  background: var(--gray);
 }
 
-.committee::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url('../img/downloadbg_1920x1080.jpg') center / cover fixed;
-  opacity: .2;
-}
-
-/* 觸控裝置不支援 background-attachment: fixed，改回一般捲動 */
-@media (hover: none) {
-  .committee::before {
-    background-attachment: scroll;
-  }
-}
-
-.committee .h2-title {
-  color: var(--white);
-}
+/* 第四輪：客戶不喜歡深色底，原 theme 底＋20% 背景圖（img/downloadbg_1920x1080.jpg）改淺灰底、文字深色 */
 
 .committee-note {
   margin: 32px 0 0;
@@ -2979,7 +2969,7 @@
   --stat-color: var(--theme);
   padding: 24px;
   text-wrap: balance;
-  border-bottom: 4px solid var(--stat-color);
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -3083,6 +3073,7 @@
   flex: 1;
   margin-left: 24px;
   padding: 16px 48px;
+  border-radius: 12px;
   background: var(--white);
 }
 
@@ -3098,6 +3089,8 @@
   position: relative;
   align-self: stretch;
   min-height: 360px;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .exec-photo-img img {
@@ -3378,6 +3371,7 @@
   padding: 48px 80px 80px;
   border: 2px solid var(--orange);
   border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
 }
 
 /* is-compact：內容是表格時縮小內距，讓表格有足夠寬度 */
@@ -3944,6 +3938,7 @@
   display: flex;
   align-items: center;
   padding: 24px 32px;
+  border-radius: 16px;
   background: var(--gray);
 }
 
@@ -4026,6 +4021,7 @@
   gap: 25px;
   margin-left: 50px;
   padding: 24px 36px 24px 70px;
+  border-radius: var(--radius);
   background: var(--screen-bg);
 }
 
@@ -4046,6 +4042,7 @@
   gap: 43px;
   height: 100%;
   padding: 0 32px 32px;
+  border-radius: var(--radius);
   background: var(--gray);
 }
 
@@ -4101,6 +4098,7 @@
   gap: 24px;
   margin-left: calc(var(--d) / 2);
   padding: 36px 48px 36px var(--d);
+  border-radius: var(--radius);
   background: var(--gray);
 }
 
@@ -4209,13 +4207,14 @@
   flex-direction: column;
   gap: 12px;
   padding: 36px 40px;
-  border-top: 4px solid var(--tool-color);
-  background: var(--white);
-  box-shadow: 0 8px 24px rgba(5, 27, 53, .12);
+  border-radius: var(--radius);
+  background: var(--light-blue);
 }
 
+/* 第四輪柔化：拿掉頂部色條與陰影，改淺色底＋圓角 */
 .tool-card.is-orange {
   --tool-color: var(--orange);
+  background: var(--light-orange);
 }
 
 .tool-card .text-icon {
@@ -4226,29 +4225,14 @@
   line-height: 1.5;
 }
 
-/* has-photo：卡片頂端主題照片（--ph 高），編號圓與半圓環往下移到照片下方、對齊標題；照片沿用卡片上方圓角 */
-.bio-card.has-photo {
-  --ph: 200px;
-  --gap: 29px;
-  --top: calc(var(--ph) + var(--gap));
+/* pic-list is-bio：第四輪 02–06 改同 environment_6 圖文左右交錯；白卡左側編號圓凸出 d/2，間距加大讓出空間；白卡撐滿照片高 */
+.pic-list.is-bio .pic-row {
+  gap: 64px;
 }
 
-.bio-photo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--ph);
-  overflow: hidden;
-  border-radius: inherit;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.bio-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.pic-text .bio-card {
+  height: auto;
+  flex: 1 1 auto;
 }
 
 /* ==========================================================
@@ -4263,7 +4247,9 @@
   position: relative;
   height: 100%;
   padding: 48px 56px 48px 120px;
+  border-radius: var(--radius);
   background: var(--ocean-bg);
+  overflow: hidden;
 }
 
 .ocean-card.is-orange {
@@ -4325,7 +4311,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 36px;
-  border: 6px solid var(--theme);
+  border-radius: var(--radius);
   background: var(--gray);
 }
 
@@ -4341,6 +4327,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 24px;
+  border-radius: 16px;
   text-align: center;
   background: var(--white);
 }
@@ -4392,6 +4379,7 @@
   place-items: center;
   width: 80px;
   height: 80px;
+  border-radius: 16px;
   background: var(--theme);
 }
 
@@ -4544,11 +4532,13 @@
   gap: 24px;
   height: 100%;
   padding: 24px;
-  border: 6px solid var(--theme);
+  border-radius: var(--radius);
+  background: var(--light-blue);
 }
 
 /* has-photo：卡頂照片，圓形圖示壓住照片下緣，標題內文在下（governance_4 深化夥伴） */
 .strategy-card.has-photo {
+  overflow: hidden;
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: flex-start;
@@ -4620,6 +4610,942 @@
 /* water-bar：船隻用水量分組長條圖（environment_3，ECharts 寫在 js/chart.js） */
 .water-bar {
   height: 376px;
+}
+
+/* ==========================================================
+==chart-card：圖表底框（第四輪柔化：無外框、圓角；social_1 起，ECharts 寫在 js/chart.js）
+   staff-bar 辦公室工作者橫條、crew-pie 船員年齡環圈、rank-bar 職別：主管／非主管兩張分組長條（年度頁籤切換）
+========================================================== */
+.chart-card {
+  padding: 32px;
+  border-radius: var(--radius);
+}
+
+.staff-bar {
+  height: 400px;
+}
+
+/* 卡片與右側船員卡同高時，環圈填滿剩餘高度並置中 */
+.chart-card.h-100 {
+  display: flex;
+  flex-direction: column;
+}
+
+.crew-pie {
+  flex: 1;
+  min-height: 340px;
+}
+
+.rank-bar {
+  height: 400px;
+}
+
+/* rank-sum：圖表下方正職人員總計（主管／非主管人數已在圖表標題），置中一格主色底 */
+.rank-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 360px;
+  margin: 16px auto 0;
+  text-align: center;
+}
+
+.rank-sum li {
+  padding: 12px 8px;
+  border-radius: 16px;
+  color: var(--theme);
+  background: var(--light-blue);
+}
+
+.rank-sum span {
+  display: block;
+  color: var(--black);
+}
+
+.rank-sum b {
+  margin-right: 4px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.rank-sum .is-total {
+  color: var(--white);
+  background: var(--theme);
+}
+
+.rank-sum .is-total span {
+  color: var(--white);
+}
+
+.round-img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+/* is-round：一般色塊（bg-white／bg-gray／border 框）加圓角 */
+.is-round {
+  border-radius: var(--radius);
+}
+
+/* survey-box：員工滿意度調查放在灰底區塊中的白色圓角底框（social_2） */
+.survey-box {
+  padding: 48px;
+}
+
+/* pay-card：非主管全時員工薪資四張小圖（social_2，ECharts 寫在 js/chart.js） */
+.pay-card {
+  height: 100%;
+  padding: 24px 24px 8px;
+  border-radius: var(--radius);
+  background: var(--gray);
+}
+
+.pay-title {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--theme);
+}
+
+.pay-title small {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.pay-diff {
+  margin-bottom: 0;
+  color: var(--txt-gray);
+}
+
+.pay-diff b {
+  display: block;
+  font-size: 20px;
+  color: var(--orange);
+}
+
+.pay-bar {
+  height: 240px;
+}
+
+/* parental-year：育嬰留停每年度一張，第一欄項目名稱較長 */
+.perf-table.parental-year thead th:first-child {
+  width: 50%;
+}
+
+.perf-table.parental-year tbody th {
+  white-space: normal;
+}
+
+/* chart-legend：多張小圖共用的圖例（social_4） */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-legend span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.chart-legend .is-theme {
+  background: var(--theme);
+}
+
+.chart-legend .is-orange {
+  background: var(--orange);
+}
+
+.chart-legend .is-blue {
+  background: #6999c1;
+}
+
+.chart-legend .chart-legend-note {
+  margin-left: auto;
+  color: var(--txt-gray);
+}
+
+/* learn-bar、course-bar、course-pie：教育訓練統計小圖（social_4，ECharts 寫在 js/chart.js） */
+.learn-bar,
+.learn-pie,
+.course-bar,
+.course-pie {
+  height: 260px;
+}
+
+/* 第四輪：每組「圓環卡（col-lg-4）＋切換長條卡（col-lg-8）」；長條卡上方切換鈕（沿用 .year-chips）＋圖例，圓環撐滿卡高 */
+.pay-card.is-pie {
+  display: flex;
+  flex-direction: column;
+}
+
+.pay-card.is-pie :is(.learn-pie, .course-pie) {
+  flex: 1;
+  height: auto;
+  min-height: 300px;
+}
+
+.train-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.train-head .year-chips {
+  margin-top: 0;
+}
+
+.train-head .chart-legend {
+  margin-bottom: 0;
+}
+
+.train-card :is(.learn-bar, .course-bar) {
+  height: 340px;
+}
+
+/* mini-col、energy-pie：能源消耗量（environment_2；mini-col 亦用於 environment_4、5，第四輪總量改圓環）
+   mini-col 三年度長條（含 y 軸刻度與格線）
+   energy-pie 能源總消耗量圓環，上方 year-chips 切換年度（樣式沿用 .risk-chip） */
+.mini-col {
+  height: 220px;
+}
+
+.energy-pie {
+  flex: 1;
+  min-height: 340px;
+}
+
+.year-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.year-chips .risk-chip {
+  padding: 4px 20px;
+}
+
+.mini-note {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: var(--txt-gray);
+}
+
+.mini-diff {
+  margin: 0 4px;
+  font-size: 20px;
+  color: var(--orange);
+}
+
+
+/* stat-tiles：單一年度數值的數字卡（environment_4 溫室氣體 2025 年數值） */
+.stat-tiles-title {
+  margin: 24px 0 16px;
+  font-weight: 700;
+  color: var(--theme);
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.stat-tiles.is-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.stat-tile-label {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--black);
+}
+
+.stat-tile-label small {
+  display: block;
+  font-size: 14px;
+  color: var(--txt-gray);
+}
+
+.stat-tile-num {
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--theme);
+}
+
+/* waste-bar：非有害廢棄物 2024／2025 橫條圖（environment_5，ECharts 寫在 js/chart.js） */
+.waste-bar {
+  flex: 1;
+  min-height: 340px;
+}
+
+/* 辦公大樓：第四輪使用者嫌太扁，加高（長條也加粗，見 js/chart.js barMaxWidth） */
+.waste-bar.is-short {
+  min-height: 440px;
+}
+
+/* waste-stack：船端非有害廢棄物（environment_5 第四輪），每項一條「現場 theme＋離場 orange」堆疊橫條，上方年度切換（.year-chips） */
+.waste-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  margin-bottom: 8px;
+}
+
+.waste-head .year-chips {
+  margin-top: 0;
+}
+
+.waste-head .chart-legend {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+.waste-stack {
+  height: 360px;
+}
+
+.waste-ways {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0 0;
+  font-size: 16px;
+  color: var(--txt-gray);
+}
+
+.waste-ways div {
+  display: flex;
+  gap: 12px;
+}
+
+.waste-ways dt {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--theme);
+}
+
+.waste-ways dd {
+  margin: 0;
+}
+
+.waste-note {
+  display: flex;
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--txt-gray);
+}
+
+.mini-col + .mini-note {
+  margin-top: 8px;
+}
+
+/* qa-list：評估項目問答卡（governance_1）：編號圓＋問題（分類色）＋執行情形；白底區灰卡、灰底區白卡 */
+.qa-list {
+  display: grid;
+  gap: 16px;
+}
+
+.qa-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 4fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 32px;
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  background: var(--gray);
+}
+
+.bg-gray .qa-item {
+  background: var(--white);
+}
+
+.qa-no {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tt, var(--theme));
+  background: var(--tt-bg, var(--light-blue));
+}
+
+.qa-q {
+  margin: 0;
+  font-weight: 700;
+  color: var(--tt);
+}
+
+.qa-a {
+  padding-left: 32px;
+  border-left: 1px solid var(--tt-bg);
+}
+
+/* duty-cards：主要職掌編號卡（governance_1），兩欄 */
+.duty-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.duty-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--gray);
+}
+
+/* sup-card：供應商管理兩欄卡（governance_1） */
+.sup-card {
+  height: 100%;
+  padding: 36px 40px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.sup-title {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 6px 24px;
+  border-radius: 999px;
+  font-size: var(--fs-itemTitle);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--deep-blue);
+}
+
+/* risk-cards：年度風險管理卡（governance_2），上方類別按鈕篩選（js/main.js）；
+   類別色：經營 theme、財務 orange、法規 teal-dark；白底區灰卡、.is-white 灰底區白卡 */
+.risk-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 24px;
+}
+
+.risk-chip {
+  padding: 6px 20px;
+  border: 1px solid var(--soft-blue);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--theme);
+  background: var(--white);
+  cursor: pointer;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+
+.risk-chip:hover,
+.risk-chip[aria-pressed="true"] {
+  border-color: var(--theme);
+  color: var(--white);
+  background: var(--theme);
+}
+
+.risk-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.risk-card {
+  --risk-c: var(--theme);
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  background: var(--gray);
+}
+
+.risk-card[data-cate="財務風險"] {
+  --risk-c: var(--orange);
+}
+
+.risk-card[data-cate="法規風險"] {
+  --risk-c: var(--teal-dark);
+}
+
+.risk-cards.is-white .risk-card {
+  background: var(--white);
+}
+
+.risk-card[hidden] {
+  display: none;
+}
+
+.risk-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: var(--risk-c);
+}
+
+.risk-cate {
+  padding: 4px 16px;
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--risk-c);
+}
+
+.risk-label {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--txt-gray);
+}
+
+.risk-card-head + .risk-label {
+  margin-top: 0;
+}
+
+.risk-label.is-act {
+  padding-top: 16px;
+  border-top: 1px solid var(--soft-blue);
+  color: var(--theme);
+}
+
+/* scene-card：情境分析與關鍵議題假設（governance_2）三欄卡 */
+.scene-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.scene-title {
+  margin-bottom: 16px;
+  font-size: var(--fs-itemTitle);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--theme);
+}
+
+.scene-body {
+  flex: 1;
+}
+
+.scene-body ol {
+  padding-left: 1.5em;
+}
+
+.scene-meta {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--soft-blue);
+}
+
+.scene-meta div {
+  display: flex;
+  gap: 12px;
+}
+
+.scene-meta dt {
+  flex: none;
+  width: 5em;
+  font-weight: 700;
+  color: var(--txt-gray);
+}
+
+.scene-meta dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+/* tcfd-cards：2026 年度 TCFD 管理項目（governance_2），頭列標籤＋嚴重度／影響時間，內容三欄 */
+.tcfd-cards {
+  display: grid;
+  gap: 24px;
+}
+
+.tcfd-card {
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.tcfd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--soft-blue);
+}
+
+.tcfd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  color: var(--theme);
+}
+
+.tcfd-core {
+  padding: 4px 16px;
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--theme);
+}
+
+.tcfd-core.is-orange {
+  background: var(--orange);
+}
+
+.tcfd-meta {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.tcfd-meta div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--light-orange);
+}
+
+.tcfd-meta dt {
+  font-weight: 400;
+  color: var(--txt-gray);
+}
+
+.tcfd-meta dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.tcfd-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.tcfd-body .risk-label {
+  margin-top: 16px;
+}
+
+.tcfd-body .risk-label.is-act {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* audit-bar：船舶稽核／檢查件數、不合格項目長條圖（governance_5，ECharts 寫在 js/chart.js） */
+.audit-bar {
+  flex: 1;
+  min-height: 300px;
+}
+
+/* audit-note：稽核說明卡（governance_5），下內距補回 pay-card 的 8px */
+.audit-note {
+  padding-bottom: 24px;
+}
+
+/* 第四輪柔化（governance_6）：資安規則卡圓角；電子作業循環卡去粗框（框色改透明，保留 4px 讓箭頭位置不變） */
+.privacy-item {
+  border-radius: var(--radius);
+}
+
+.cycle .cycle-item {
+  border-color: transparent;
+  border-radius: var(--radius);
+}
+
+.quality-paper.bg-white {
+  border: 0;
+}
+
+.quality-paper img {
+  border-radius: 8px;
+}
+
+/* plan-cards：資訊具體管理方案（governance_6，原表格），卡片沿用 .risk-card；1199 以下 2 欄、767 以下 1 欄 */
+.plan-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+/* 第四輪柔化（governance_7）：stake.is-soft 灰底區塊，內容框去橘框改白底圓角，欄位內容下緣圓角 */
+.stake.is-soft {
+  padding-top: var(--sec-padding);
+}
+
+.stake.is-soft .stake-panels {
+  border: 0;
+  background: var(--white);
+}
+
+.stake.is-soft .stake-list {
+  border-radius: 0 0 16px 16px;
+}
+
+/* 第四輪柔化（report_2）：關係企業清單去 8px 粗框改灰底圓角（白底區）、名稱白底圓角；營收動因卡去上框改圓角、照片圓角 */
+.tax-list {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--gray);
+}
+
+.tax-name {
+  border-radius: 16px;
+}
+
+.growth-img img {
+  border-radius: var(--radius);
+}
+
+/* fin-chart、fin-table：財務資訊（report_2，ECharts 寫在 js/chart.js）；損益分組長條、負債／權益堆疊、每股盈餘折線，其餘項目簡表 */
+.fin-chart.is-pl {
+  height: 520px;
+}
+
+.fin-chart.is-bs {
+  height: 180px;
+}
+
+.fin-chart.is-eps {
+  flex: 1;
+  min-height: 180px;
+}
+
+.chart-card.flex-fill {
+  display: flex;
+  flex-direction: column;
+}
+
+.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fin-table th,
+.fin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--gray);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fin-table thead th {
+  font-weight: 700;
+  color: var(--theme);
+  border-bottom: 2px solid var(--soft-blue);
+}
+
+.fin-table :is(thead, tbody) th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.fin-table tbody th {
+  font-weight: 500;
+  color: var(--theme);
+}
+
+.fin-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+/* 2025 欄強調 */
+.fin-table :is(th, td):last-child {
+  font-weight: 700;
+  color: var(--orange);
+}
+
+/* assoc-cards：外部協會（report_2，原表格）左側會員資格標籤、右側公協學會清單；灰底區白卡 */
+.assoc-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.assoc-card {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 32px;
+  padding: 28px 36px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.assoc-tier {
+  margin: 0;
+  padding: 6px 0;
+  border-radius: 999px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--white);
+  background: var(--theme);
+}
+
+.assoc-card:first-child .assoc-tier {
+  background: var(--orange);
+}
+
+/* 第四輪柔化（report_3）：委員會說明卡去 6px 框、職責框去框改白底（灰底區）、照片／圓環圖／分組卡圓角 */
+.policy-img img,
+.committee-photo {
+  border-radius: var(--radius);
+}
+
+.committee-chart,
+.committee-photo,
+.group-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.committee-card {
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.duty-box.has-photo {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.duty-box.has-photo .duty-name {
+  background: var(--gray);
+}
+
+/* hour-bar：職業傷害區塊的總經歷工時長條圖（social_3，ECharts 寫在 js/chart.js） */
+.hour-bar {
+  height: 320px;
+}
+
+/* 與右側表格等高時，圖表延伸填滿卡片 */
+.chart-card.h-100 .hour-bar {
+  flex: 1;
+  min-height: 320px;
+}
+
+/* injury-sum：職業傷害精簡表（social_3，取代原 17 列職業傷害表），第一欄項目名稱可折行 */
+.perf-table.injury-sum {
+  min-width: 560px;
+}
+
+.perf-table.injury-sum thead th:first-child {
+  width: 46%;
+}
+
+.perf-table.injury-sum th,
+.perf-table.injury-sum td {
+  padding: 10px 16px;
+}
+
+.perf-table.injury-sum tbody th {
+  white-space: normal;
+  background: var(--white);
+}
+
+.perf-table.injury-sum tbody th small {
+  display: block;
+  font-size: 14px;
+  color: var(--txt-gray);
+}
+
+.perf-table.injury-sum td {
+  background: var(--white);
+}
+
+/* calc-note：頁籤內容下方的計算方式說明 */
+.calc-note {
+  margin-top: 24px;
+  font-size: 16px;
+  color: var(--txt-gray);
+}
+
+/* exec-photo is-reverse：照片改在右側（7/12 說明＋5/12 照片），次數卡往右壓住照片左緣（social_2 育嬰）；991 以下沿用照片在上 */
+@media (min-width: 992px) {
+  .exec-photo.is-reverse {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .exec-photo.is-reverse .exec-photo-img {
+    order: 2;
+  }
+
+  .exec-photo.is-reverse .exec-photo-body {
+    padding: 40px 48px 40px 0;
+  }
+
+  /* 照片在 DOM 之後，次數卡要提高層級才會壓在照片上 */
+  .exec-photo.is-reverse .exec-stats {
+    z-index: 1;
+    margin: 24px -128px 24px 0;
+  }
+}
+
+/* member is-reverse：照片改在右側、圓標壓照片左緣（social_1 船員招募）；991 以下沿用一般 member 的照片在上 */
+@media (min-width: 992px) {
+  .member.is-reverse {
+    grid-template-columns: minmax(0, 8fr) auto minmax(0, 4fr);
+  }
+
+  .member.is-reverse .member-img {
+    order: 3;
+  }
+
+  .member.is-reverse .member-list {
+    order: 2;
+    margin: 0 -40px 0 0;
+  }
+
+  .member.is-reverse .member-item {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .member.is-reverse .member-body {
+    order: 1;
+    padding: 0 48px 0 0;
+  }
 }
 
 /* ==========================================================
@@ -4754,15 +5680,17 @@
   margin: 0;
 }
 
+/* 第四輪柔化：拿掉 6px 粗框，改圓角 */
 .committee-item {
-  border: 6px solid var(--theme);
   padding: 48px;
+  border-radius: var(--radius);
   background-color: var(--white);
 }
 
 .committee-item .small-item {
   background-color: var(--light-blue);
   padding: 24px 48px;
+  border-radius: 16px;
   height: 100%;
 }
 
@@ -4777,7 +5705,8 @@
 
 .risk-item {
   padding: 36px 48px;
-  border: 6px solid var(--theme);
+  border-radius: var(--radius);
+  background: var(--gray);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -4792,6 +5721,7 @@
 }
 
 .risk-item .title:after {
+  display: none;
   content: '';
   width: calc(100% + 32px);
   height: 100%;
@@ -4807,12 +5737,18 @@
   border: 6px solid var(--theme);
 }
 
+/* 第四輪柔化：拿掉 6px 外框，改淺灰底＋圓角（灰底區塊內加 .bg-white） */
 .photo-frame {
-  border: 6px solid var(--theme);
+  border-radius: var(--radius);
+  background: var(--gray);
+}
+
+.photo-frame img {
+  border-radius: 16px;
 }
 
 .photo-frame.deep-blue {
-  border: 6px solid var(--deep-blue);
+  background: var(--light-blue);
 }
 
 /* ==========================================================
@@ -4820,17 +5756,18 @@
    列標題＝名稱、編號（governance_1）或圖示＋名稱（environment_5）；--tt / --tt-bg 為分類色；767 以下每列改上下堆疊，不橫向捲動
 ========================================================== */
 .text-table,
-.cate-head {
+.cate-head,
+.qa-list {
   --tt: var(--theme);
   --tt-bg: var(--light-blue);
 }
 
-.is-env:is(.text-table, .cate-head) {
+.is-env:is(.text-table, .cate-head, .qa-list) {
   --tt: var(--teal-dark);
   --tt-bg: var(--light-teal);
 }
 
-.is-soc:is(.text-table, .cate-head) {
+.is-soc:is(.text-table, .cate-head, .qa-list) {
   --tt: #C44803;
   --tt-bg: var(--light-orange);
 }
@@ -4951,6 +5888,7 @@
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
+  border-radius: var(--radius);
   background: #FDF3E5;
 }
 
@@ -4997,6 +5935,7 @@
   text-wrap: balance;
   word-break: keep-all; /* 只在 <wbr> 斷行，避免切開詞 */
   overflow-wrap: anywhere;
+  border-radius: 16px;
   background: var(--white);
 }
 
@@ -5093,6 +6032,7 @@
 .scope-card {
   --scope-color: var(--theme);
   padding: 36px;
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -5209,6 +6149,7 @@
   display: flex;
   flex-direction: column;
   padding: 36px;
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -5249,6 +6190,7 @@
 
 .tree-box {
   padding: 24px;
+  border-radius: 16px;
   background: var(--white);
 }
 
@@ -5267,6 +6209,7 @@
 /* ratio：受訓時數男女比例 */
 .ratio-box {
   padding: 24px 36px 36px;
+  border-radius: var(--radius);
   background: var(--gray);
 }
 
@@ -5291,7 +6234,7 @@
 
 .ratio-bar .is-female {
   flex-grow: 65;
-  background: var(--teal-dark);
+  background: var(--orange);
 }
 
 .ratio-bar img {
@@ -5318,6 +6261,7 @@
   justify-content: center;
   gap: 16px;
   padding: 32px 24px;
+  border-radius: 16px;
   text-align: center;
   background: var(--gray);
 }
@@ -5420,6 +6364,7 @@
 .stage-item p {
   flex: 1;
   padding: 24px 32px 32px;
+  border-radius: 16px;
   background: var(--white);
   margin-top: 8px;
 }
@@ -5484,6 +6429,7 @@
 .badge-card {
   position: relative;
   padding: 56px 36px 36px;
+  border-radius: var(--radius);
   text-align: center;
   background: var(--gray);
 }
@@ -5516,6 +6462,8 @@
 .badge-photo {
   position: relative;
   min-height: 320px;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .badge-photo img {
@@ -5567,6 +6515,7 @@
 .quad-item {
   --quad-color: var(--theme);
   padding: 48px 56px;
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -5718,6 +6667,7 @@
   position: relative;
   isolation: isolate;
   padding: 36px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--gray);
 }
@@ -5757,6 +6707,7 @@
   gap: 32px;
   margin: 0;
   padding: 48px;
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -5817,6 +6768,7 @@
 .fit-row img {
   flex: var(--ar) 1 0;
   min-width: 0;
+  border-radius: 12px;
   aspect-ratio: var(--ar);
   object-fit: contain;
 }
@@ -5856,6 +6808,7 @@
 ========================================================== */
 .hour-box {
   padding: 48px;
+  border-radius: var(--radius);
   background: var(--gray);
 }
 
@@ -5873,7 +6826,7 @@
   align-items: center;
   gap: 8px;
   padding: 24px 16px;
-  border-bottom: 4px solid var(--stat-color);
+  border-radius: 16px;
   text-align: center;
   text-wrap: balance;
   word-break: keep-all; /* 只在 <wbr> 或標點斷行 */
@@ -5891,6 +6844,7 @@
 .sdg-box {
   margin-top: 60px;
   padding: 48px;
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -5946,6 +6900,8 @@
 .pic-img {
   position: relative;
   min-height: 320px;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .pic-img img {
@@ -5970,6 +6926,17 @@
   justify-content: center;
 }
 
+/* pic-list is-term：social_1 勞雇關係終止（灰底區）；藍卡改白底才看得出來，角標放原圖示 */
+.pic-list.is-term .ocean-card:not(.is-orange) {
+  --ocean-bg: var(--white);
+}
+
+.pic-list.is-term .ocean-no img {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
 .pic-list {
   display: flex;
   flex-direction: column;
@@ -5992,6 +6959,7 @@
   right: 0;
   bottom: 0;
   left: 30%;
+  border-radius: var(--radius);
   background: var(--light-blue);
 }
 
@@ -6006,6 +6974,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 48px 58% 48px 64px;
+  border-radius: var(--radius);
   color: var(--white);
   background: linear-gradient(to right, rgba(5, 27, 53, .7) 0%, rgba(5, 27, 53, .45) 35%, rgba(5, 27, 53, 0) 65%);
 }
@@ -6038,6 +7007,7 @@
 .pic-wide img {
   display: block;
   width: 100%;
+  border-radius: var(--radius);
   height: auto;
   aspect-ratio: 21 / 9;
   object-fit: cover;
@@ -6073,6 +7043,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  border-radius: var(--radius);
   object-fit: cover;
 }
 
@@ -6108,6 +7079,7 @@
   isolation: isolate;
   overflow: hidden;
   padding: 64px 48px;
+  border-radius: var(--radius);
   color: var(--white);
 }
 
@@ -6168,6 +7140,8 @@
   justify-content: center;
   gap: 16px;
   padding: 36px;
+  border-radius: var(--radius);
+  overflow: hidden;
   background: var(--light-blue);
 }
 
@@ -6224,6 +7198,7 @@
   gap: 24px;
   height: 100%;
   padding: 36px;
+  border-radius: var(--radius);
   background: var(--white);
 }
 
@@ -6287,6 +7262,7 @@
   align-items: stretch;
   gap: 0;
   padding: 0;
+  overflow: hidden;
 }
 
 .fuel-photo {
@@ -6327,6 +7303,7 @@
   height: auto;
   aspect-ratio: 1300 / 360;
   object-fit: cover;
+  border-radius: var(--radius);
 }
 
 .ship-pin {
@@ -6337,13 +7314,45 @@
   align-items: center;
   gap: 8px;
   padding: 4px 16px 4px 4px;
+  border: 0;
   border-radius: 30px;
+  font: inherit;
   font-weight: 700;
   white-space: nowrap;
   color: var(--theme);
   background: rgba(255, 255, 255, .92);
   box-shadow: 0 4px 12px rgba(5, 27, 53, .2);
   transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: color .3s, background-color .3s;
+}
+
+/* 點選中的標註：深藍底白字（js/main.js 切換 aria-pressed） */
+.ship-pin:hover,
+.ship-pin[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--theme);
+}
+
+.ship-hint {
+  margin-bottom: 16px;
+  color: var(--txt-gray);
+}
+
+/* 篩選中：非對應位置的裝置列變淡，對應列淺橘底（分組欄「節能裝置」不變） */
+.perf-table.equip-table tbody th[scope="row"],
+.perf-table.equip-table tbody td {
+  transition: opacity .3s, background-color .3s;
+}
+
+.perf-table.equip-table.is-filtered tbody tr:not(.is-hit) th[scope="row"],
+.perf-table.equip-table.is-filtered tbody tr:not(.is-hit) td {
+  opacity: .3;
+}
+
+.perf-table.equip-table.is-filtered tbody tr.is-hit th[scope="row"],
+.perf-table.equip-table.is-filtered tbody tr.is-hit td {
+  background: var(--light-orange);
 }
 
 .ship-pin b,
@@ -6389,6 +7398,7 @@
 .step-item {
   position: relative;
   padding: 24px;
+  border-radius: var(--radius);
   background: var(--gray);
 }
 
@@ -6459,6 +7469,7 @@
   display: block;
   width: 100%;
   height: 260px;
+  border-radius: var(--radius);
   object-fit: cover;
 }
 
@@ -6550,6 +7561,8 @@
   align-items: flex-start;
   gap: 12px;
   padding: 0 36px 32px;
+  border-radius: var(--radius);
+  overflow: hidden;
   background: var(--src-bg);
 }
 
@@ -6599,6 +7612,7 @@
   place-items: center;
   width: 96px;
   height: var(--bar-h);
+  border-radius: 16px 0 0 16px;
   background: #5E9A3D;
 }
 
@@ -6613,6 +7627,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
+  border-radius: 0 16px 16px 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -6624,6 +7639,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  border-radius: 0 16px 16px 0;
   background: linear-gradient(to right, rgba(255, 255, 255, .4) 20%, transparent 0 80%, rgba(5, 84, 141, .45) 0);
 }
 
@@ -6662,12 +7678,12 @@
 .sea-card {
   height: 100%;
   padding: 24px 32px;
-  border-left: 8px solid #7FB2D6;
+  border-radius: var(--radius);
   background: var(--gray);
 }
 
 .sea-card.is-far {
-  border-color: var(--theme);
+  background: var(--light-blue);
 }
 
 /* ==========================================================
@@ -6702,7 +7718,9 @@
   align-items: center;
   gap: 48px;
   padding: 36px 48px;
+  border-radius: var(--radius);
   background: var(--gray);
+  overflow: hidden;
 }
 
 .ihm-stat {
@@ -6793,6 +7811,8 @@
 .pic-screen-img {
   position: relative;
   min-height: 360px;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .pic-screen-img img {
@@ -6830,15 +7850,13 @@
   margin: -96px 48px 0;
 }
 
+/* 色線改在底部（原為上框）：前兩張 theme、最後一張 orange */
 .growth-item {
   padding: 32px 32px 28px;
-  border-top: 4px solid var(--theme);
+  border-bottom: 4px solid var(--theme);
+  border-radius: var(--radius);
   background: var(--white);
   box-shadow: 0 8px 24px rgba(5, 27, 53, .12);
-}
-
-.growth-item:last-child {
-  border-top-color: var(--orange);
 }
 
 .growth-num {
@@ -6854,6 +7872,10 @@
 .growth-num b {
   font-size: 56px;
   line-height: 1;
+}
+
+.growth-item:last-child {
+  border-bottom-color: var(--orange);
 }
 
 .growth-item:last-child .growth-num {
@@ -6875,6 +7897,8 @@
   position: relative;
   align-self: stretch;
   min-height: 320px;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .member-img img {
@@ -6929,11 +7953,21 @@
   padding: 40px 48px;
 }
 
+/* bg-white／bg-gray 整塊加圓角，照片貼齊框的那一側不另外留圓角縫 */
+.member:is(.bg-white, .bg-gray) {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
 /* ==========================================================
 ==scope-grid has-photo：卡頂照片、圖示壓住照片下緣（social_3 辦公室／船員）
 ========================================================== */
 .scope-grid.has-photo .scope-card {
   padding-top: 0;
+}
+
+.scope-grid.has-photo .scope-card {
+  overflow: hidden;
 }
 
 .scope-photo {
@@ -6964,6 +7998,7 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   padding: 0;
+  overflow: hidden;
 }
 
 .scope-grid.is-side .scope-photo {
@@ -6988,6 +8023,8 @@
 .pic-duty {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  border-radius: var(--radius);
+  overflow: hidden;
   background: var(--white);
 }
 
@@ -7018,6 +8055,11 @@
   background: var(--gray);
 }
 
+/* 灰底版本：職掌項目改白底 */
+.pic-duty.bg-gray .duty-name {
+  background: var(--white);
+}
+
 /* crew-pics：兩張照片上下疊（social_4 船員線上訓練） */
 .crew-pics {
   display: flex;
@@ -7041,6 +8083,7 @@
 .sift-photo {
   display: block;
   width: 100%;
+  border-radius: var(--radius);
   height: 300px;
   object-fit: cover;
 }
@@ -7049,6 +8092,7 @@
   position: relative;
   margin: -96px 48px 0;
   padding: 24px;
+  border-radius: var(--radius);
   background: var(--white);
   box-shadow: 0 8px 24px rgba(5, 27, 53, .12);
 }
@@ -7061,6 +8105,7 @@
 .stage-photo img {
   width: 100%;
   height: 100%;
+  border-radius: 16px;
   object-fit: cover;
 }
 
@@ -7079,6 +8124,8 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 0 48px 48px;
+  border-radius: var(--radius);
+  overflow: hidden;
   background: var(--gray);
 }
 
@@ -10311,6 +11358,39 @@ html:has(.status-page) body {
 }
 
 @media (max-width: 1199px) {
+  /* ========== plan-cards（governance_6）：改 2 欄 ========== */
+  .plan-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* ========== risk-cards、tcfd-cards（governance_2）：改單欄 ========== */
+  .risk-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tcfd-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* ========== qa-list（governance_1）：問題、回答上下排 ========== */
+  .qa-item {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px 24px;
+  }
+
+  .qa-a {
+    grid-column: 2;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--tt-bg);
+    border-left: 0;
+  }
+
+  /* ========== stat-tiles is-5：五張改三欄 ========== */
+  .stat-tiles.is-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
 
   /* ========== privacy-grid：3 欄 ========== */
   .privacy-grid {
@@ -11304,6 +12384,13 @@ html:has(.status-page) body {
     gap: 0;
   }
 
+  /* is-route 文字底塊有圓角，與照片之間留縫（governance_5） */
+  .pic-list.is-route .pic-row,
+  .pic-list.is-bio .pic-row,
+  .pic-list.is-term .pic-row {
+    gap: 16px;
+  }
+
   .pic-list .pic-row .pic-img {
     order: 2;
   }
@@ -11904,6 +12991,158 @@ html:has(.status-page) body {
 
 @media (max-width: 767px) {
 
+  /* ========== train-card（social_4）：切換鈕縮小，兩兩一排 ========== */
+  .train-head .risk-chip {
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+
+  /* ========== energy-pie（environment_2）：標籤改圖下圖例，加高讓圓環放大 ========== */
+  .energy-pie {
+    min-height: 440px;
+  }
+
+  /* ========== fin-chart、fin-table、assoc-card（report_2）：負債／權益改並排需加高；表格每列改一塊，名稱在上、三年度在下 ========== */
+  .fin-chart.is-bs {
+    height: 280px;
+  }
+
+  .fin-table thead {
+    display: none;
+  }
+
+  .fin-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 8px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gray);
+  }
+
+  .fin-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .fin-table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .fin-table tbody th {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .fin-table tbody td::before {
+    content: attr(data-year);
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--txt-gray);
+  }
+
+
+  .assoc-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px;
+  }
+
+  .assoc-tier {
+    justify-self: start;
+    padding: 6px 24px;
+  }
+
+  /* ========== plan-cards（governance_6）：改單欄 ========== */
+  .plan-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ========== risk-cards、scene-card、tcfd-cards（governance_2） ========== */
+  .risk-card,
+  .scene-card,
+  .tcfd-card {
+    padding: 24px 20px;
+  }
+
+  /* ========== qa-list、duty-cards、sup-card（governance_1）：改上下堆疊 ========== */
+  .qa-item {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px 16px;
+    padding: 24px 20px;
+  }
+
+  .qa-item .qa-no {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .qa-a {
+    grid-column: 1 / -1;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--tt-bg);
+    border-left: 0;
+  }
+
+  .duty-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .duty-card {
+    padding: 16px 20px;
+  }
+
+  .sup-card {
+    padding: 28px 24px;
+  }
+
+  /* ========== stat-tiles：手機一欄 ========== */
+  .stat-tiles,
+  .stat-tiles.is-5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ========== chart-card：內距縮小、三格人數縮字 ========== */
+  .chart-card {
+    padding: 20px 16px;
+  }
+
+  .staff-bar {
+    height: 360px;
+  }
+
+  .rank-sum {
+    gap: 8px;
+  }
+
+  .rank-sum b {
+    font-size: 24px;
+  }
+
+  .rank-sum span {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .survey-box {
+    padding: 24px 16px;
+  }
+
+  .pay-bar {
+    height: 180px;
+  }
+
+  .crew-pie {
+    min-height: 280px;
+  }
+
+  /* 主管／非主管兩張圖改上下排列 */
+  .rank-bar {
+    height: 640px;
+  }
+
+
   .hr-band {
     padding: 32px 20px;
   }
@@ -12035,15 +13274,18 @@ html:has(.status-page) body {
     box-shadow: 0 0 0 3px var(--white);
   }
 
+  .ship-pin:hover,
+  .ship-pin[aria-pressed="true"] {
+    background: none;
+  }
+
+  .ship-pin[aria-pressed="true"] b {
+    box-shadow: 0 0 0 3px var(--theme);
+  }
+
   /* ========== tool-pair：卡片直排 ========== */
   .tool-cards {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* ========== bio has-photo：照片高 160，間距同手機 --top 16 ========== */
-  .bio-card.has-photo {
-    --ph: 160px;
-    --gap: 16px;
   }
 
   /* ========== duty-box has-photo：框內距歸零（覆蓋 575 的 24），清單內距 24 ========== */
