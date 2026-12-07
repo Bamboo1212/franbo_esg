@@ -10365,6 +10365,7 @@ html:has(.status-page) body {
 
 .sitemap-card {
   padding: 36px;
+  border-radius: 16px;
   background-color: var(--gray);
 }
 
@@ -10467,6 +10468,7 @@ html:has(.status-page) body {
 .sitemap-service a {
   height: 100%;
   padding: 20px 24px;
+  border-radius: 12px;
   font-weight: 500;
   background-color: var(--white);
 }
