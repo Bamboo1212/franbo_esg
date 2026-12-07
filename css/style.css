@@ -8617,34 +8617,6 @@
   transform: scale(1.0885);
 }
 
-/* 日期框：貼照片左上 */
-.album-card-date {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 90px;
-  height: 90px;
-  border-bottom-right-radius: 8px;
-  font-family: var(--font-num);
-  letter-spacing: 1px;
-  color: var(--white);
-  background-color: var(--deep-blue);
-}
-
-.album-card-day {
-  font-size: 38px;
-  line-height: 1;
-}
-
-.album-card-ym {
-  font-size: 16px;
-  line-height: 1.3;
-}
-
 .album-card-body {
   display: flex;
   flex-direction: column;
@@ -12792,19 +12764,6 @@ html:has(.status-page) body {
 
   .pagination {
     column-gap: 60px;
-  }
-
-  .album-card-date {
-    width: 80px;
-    height: 80px;
-  }
-
-  .album-card-day {
-    font-size: 32px;
-  }
-
-  .album-card-ym {
-    font-size: 14px;
   }
 
   .main-download .txt-wrap .year {
