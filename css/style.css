@@ -650,6 +650,7 @@
   display: block;
   aspect-ratio: 342 / 450;
   overflow: hidden;
+  border-radius: 16px;
   color: var(--white);
 }
 
@@ -844,6 +845,7 @@
   width: 280px;
   aspect-ratio: 280 / 210;
   overflow: hidden;
+  border-radius: 12px;
 }
 
 .news-img img {
@@ -1130,6 +1132,7 @@
 
 .download-inner {
   padding: 80px;
+  border-radius: 20px;
   background-color: var(--white);
 }
 
@@ -1142,6 +1145,7 @@
 }
 
 .download-img {
+  border-radius: 8px;
   box-shadow: -4px 4px 18px 7px rgba(0, 0, 0, .15);
 }
 
@@ -8299,11 +8303,14 @@
   --bs-gutter-y: 36px;
 }
 
+/* 圓角，overflow 裁切照片 */
 .news-card {
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
   border: 1px solid #D9D9D9;
+  border-radius: 20px;
   background-color: var(--white);
 }
 
@@ -8330,6 +8337,7 @@
   left: 0;
   bottom: 0;
   padding: 2px 24px;
+  border-top-right-radius: 8px;
   font-size: var(--fs-normal);
   line-height: 1.5;
   letter-spacing: 1px;
@@ -8498,6 +8506,7 @@
   position: sticky;
   top: 40px;
   padding: 32px;
+  border-radius: 16px;
   background-color: var(--gray);
   transition: top .3s ease;
 }
@@ -8541,6 +8550,7 @@
   align-items: center;
   column-gap: 16px; /* 圓點與文字 */
   padding: 16px;
+  border-radius: 8px;
   font-size: var(--fs-normal);
   line-height: 1.75;
   letter-spacing: 1px;
@@ -8580,9 +8590,12 @@
   container-type: inline-size;
 }
 
+/* 圓角：overflow 裁切照片與日期框（陰影在外不受影響） */
 .album-card {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px 0; /* 對角圓角：左上、右下 */
   background-color: var(--white);
   box-shadow: 4px 4px 12px rgba(0, 0, 0, .15);
 }
@@ -8615,6 +8628,7 @@
   align-items: center;
   width: 90px;
   height: 90px;
+  border-bottom-right-radius: 8px;
   font-family: var(--font-num);
   letter-spacing: 1px;
   color: var(--white);
@@ -8649,6 +8663,7 @@
 
 .album-card-tag {
   padding: 4px 24px;
+  border-radius: 6px;
   color: var(--white);
   background-color: var(--orange);
 }
@@ -8784,7 +8799,9 @@
 .album-photo {
   position: relative;
   display: block;
+  overflow: hidden;
   margin-bottom: var(--gap);
+  border-radius: 8px;
 }
 
 .album-photo img {
@@ -8834,6 +8851,7 @@
   row-gap: 80px;
   width: 40.69%; /* 586 / 1440 */
   padding: 48px calc(var(--overlap) + 52px) 48px 48px;
+  border-radius: var(--radius);
   background-color: var(--light-blue);
 }
 
@@ -8901,6 +8919,7 @@
 /* 利害關係人溝通 */
 .contact-survey {
   padding: 24px;
+  border-radius: 16px;
   color: var(--white);
   background-color: var(--theme);
 }
@@ -8959,6 +8978,7 @@
   margin-left: calc(var(--overlap) * -1);
   padding: 48px;
   border-top: 6px solid var(--theme);
+  border-radius: var(--radius);
   background-color: var(--white);
   box-shadow: 4px 4px 15px rgba(0, 0, 0, .2);
 }
@@ -9090,6 +9110,14 @@
   text-decoration: underline;
 }
 
+/* 地圖：圓角（第四輪柔化） */
+.contact-map {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+}
+
 /* ==========================================================
 ==sent：送出成功（contact_ok.html），左圖右文整組置中（欄寬依內容），文字與按鈕置中
 ========================================================== */
@@ -9142,6 +9170,7 @@
 /* 每個大題包成灰底區塊 */
 .survey-sec {
   padding: 60px;
+  border-radius: var(--radius);
   background-color: var(--gray);
 }
 
@@ -9281,7 +9310,12 @@
   --esg-title: var(--teal-dark);
 }
 
-/* 議題表格 */
+/* 議題表格：外框圓角（border-collapse 的表格本身無法圓角，由外層裁切） */
+.survey-table-wrap {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
 .survey-table {
   --w-no: 80px;
   --w-topic: 240px;
@@ -9598,7 +9632,7 @@ html:has(.status-page) body {
 
 /* ==========================================================
 ==quiz-modal：問答互動彈窗（Bootstrap Modal，Figma 2922:1071）
-   theme 粗框＋四角貨櫃鎖具，右上圓形關閉鈕凸出框外；.quiz-inner 裁切封面與海浪
+   theme 粗框＋圓角（第四輪柔化：四角貨櫃鎖具已移除），右上圓形關閉鈕凸出框外；.quiz-inner 以內圈圓角裁切封面與海浪
    封面高度隨視窗高度縮小，筆電螢幕才放得下整個彈窗
 ========================================================== */
 .quiz-modal {
@@ -9613,25 +9647,12 @@ html:has(.status-page) body {
 }
 
 .quiz-modal .modal-content {
+  --quiz-border: 10px;
   position: relative;
-  border: 10px solid var(--theme);
-  border-radius: 0;
+  border: var(--quiz-border) solid var(--theme);
+  border-radius: var(--radius);
   box-shadow: 4px 4px 30px rgba(0, 0, 0, .2);
 }
-
-.quiz-corner {
-  position: absolute;
-  z-index: 1;
-  width: 25px;
-  height: 25px;
-  border-radius: 4px;
-  background-color: var(--theme);
-}
-
-.quiz-corner.is-tl { top: -18px; left: -18px; }
-.quiz-corner.is-tr { top: -18px; right: -18px; }
-.quiz-corner.is-bl { bottom: -18px; left: -18px; }
-.quiz-corner.is-br { bottom: -18px; right: -18px; }
 
 .quiz-close {
   position: absolute;
@@ -9666,6 +9687,7 @@ html:has(.status-page) body {
 .quiz-inner {
   position: relative;
   overflow: hidden;
+  border-radius: calc(var(--radius) - var(--quiz-border)); /* 外框內圈圓角，避免四角露白 */
 }
 
 .quiz-cover {
@@ -10045,6 +10067,7 @@ html:has(.status-page) body {
   max-width: 640px;
   margin-bottom: 40px;
   padding: 20px 24px;
+  border-radius: 16px;
   background-color: var(--gray);
 }
 
@@ -10120,7 +10143,7 @@ html:has(.status-page) body {
   align-items: flex-start;
   padding: 24px;
   border: 1px solid var(--esg-color);
-  border-top-width: 6px;
+  border-radius: 16px;
   text-align: left;
   background-color: var(--white);
   transition: background-color .3s ease;
@@ -10560,6 +10583,7 @@ html:has(.status-page) body {
 .news-info-img {
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: 20px;
 }
 
 .news-info-img img {
@@ -10631,6 +10655,7 @@ html:has(.status-page) body {
 .video-item {
   border: 6px solid var(--theme);
   padding: 16px;
+  border-radius: 20px;
 }
 
 /* ==========================================================
@@ -10687,12 +10712,19 @@ html:has(.status-page) body {
 
 .main-download {
   padding: 32px 48px;
+  border-radius: 20px;
   background-color: var(--white);
   box-shadow: 4px 4px 25px rgba(0, 0, 0, .2);
 }
 
 .main-download .img-wrap img {
-  box-shadow: -4px 4px 18px 7px rgba(0, 0, 0, .15)
+  border-radius: 8px;
+  box-shadow: -4px 4px 18px 7px rgba(0, 0, 0, .15);
+}
+
+/* 最新發行標籤 */
+.main-download .txt-wrap .bg-color {
+  border-radius: 6px;
 }
 
 .main-download .txt-wrap .year {
@@ -10701,6 +10733,7 @@ html:has(.status-page) body {
 
 .main-download .btn-download {
   padding: 12px 24px;
+  border-radius: 30px;
   background-color: var(--orange);
 }
 
@@ -10712,10 +10745,13 @@ html:has(.status-page) body {
   filter: brightness(0) invert(1);
 }
 
+/* 圓角，overflow 裁切封面 */
 .sub-download .download-item {
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .sub-download .download-item .txt-wrap {
@@ -10728,6 +10764,7 @@ html:has(.status-page) body {
 
 .sub-download .download-item .btn-download {
   padding: 12px 24px;
+  border-radius: 30px;
   background-color: var(--gray);
   color: var(--theme);
 }
@@ -12440,8 +12477,16 @@ html:has(.status-page) body {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     margin-bottom: 16px;
+    overflow: hidden;
     border: 1px solid #D9D9D9;
+    border-radius: 12px;
     background-color: var(--white);
+  }
+
+  /* 卡片模式各題自己圓角，外層不裁切 */
+  .survey-table-wrap {
+    overflow: visible;
+    border-radius: 0;
   }
 
   .survey-table tbody tr:nth-child(even) {
@@ -14346,19 +14391,8 @@ html:has(.status-page) body {
   }
 
   .quiz-modal .modal-content {
-    border-width: 6px;
+    --quiz-border: 6px;
   }
-
-  .quiz-corner {
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-  }
-
-  .quiz-corner.is-tl { top: -11px; left: -11px; }
-  .quiz-corner.is-tr { top: -11px; right: -11px; }
-  .quiz-corner.is-bl { bottom: -11px; left: -11px; }
-  .quiz-corner.is-br { bottom: -11px; right: -11px; }
 
   .quiz-close {
     top: -22px;
