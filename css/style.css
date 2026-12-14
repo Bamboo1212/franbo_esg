@@ -1741,7 +1741,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
   margin-left: -16px;
   padding-left: 16px;
   border-bottom: 1.5px solid var(--theme);
@@ -1760,11 +1760,11 @@
   position: relative;
   font-size: var(--fs-bannerTxt);
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0; /* 原 2px，縮小讓最長的「上市上櫃公司永續發展實務守則」能放進一行 */
   line-height: 1.35;
   color: var(--theme);
   background: var(--white);
-  padding-right: 16px;
+  padding-right: 8px;
   margin: 0;
 }
 
@@ -2684,6 +2684,11 @@
 
 .perf-table.equip-table tbody th[colspan] {
   background: var(--light-blue);
+}
+
+/* 裝置名稱（含編號圓點）靠左；分組欄「節能裝置」維持置中 */
+.perf-table.equip-table tbody th[scope="row"] {
+  text-align: left;
 }
 
 /* rank-table：職級（rowspan 6）淺藍、性別（rowspan 3）深一階 */
@@ -4682,6 +4687,30 @@
   color: var(--white);
 }
 
+/* rank-sum is-3：新進／離職人員圖表上方三格（合計人數、員工總人數、比率），比率格主色底 */
+.rank-sum.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+/* rank-sum is-2：育嬰留停圖表上方兩格（復職率、留任率，social_2） */
+.rank-sum.is-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+/* parental-bar：育嬰留停六項人數橫向堆疊（男 theme／女 orange，social_2，js/chart.js） */
+.parental-bar {
+  height: 420px;
+}
+
+/* turn-bar：新進／離職人員年齡組×性別分組長條（social_1，js/chart.js） */
+.turn-bar {
+  height: 360px;
+}
+
 .round-img {
   width: 100%;
   border-radius: var(--radius);
@@ -4730,6 +4759,27 @@
 
 .pay-bar {
   height: 240px;
+}
+
+/* pay-card is-link：經營績效與員工薪酬連結（social_2），標題長短不一，圖表一律貼齊卡片底部 */
+.pay-card.is-link {
+  display: flex;
+  flex-direction: column;
+}
+
+.pay-card.is-link .pay-bar {
+  margin-top: auto;
+}
+
+/* scope-grid is-welfare：員工福利措施 6 張（social_2），灰底區內白卡、主色圖示與標題，一排 3 張 */
+.scope-grid.is-welfare .scope-card {
+  --scope-color: var(--theme);
+  background: var(--white);
+}
+
+/* review-ring：公平績效考核比例，每職類男女兩個圓環（social_4，js/chart.js） */
+.review-ring {
+  height: 220px;
 }
 
 /* parental-year：育嬰留停每年度一張，第一欄項目名稱較長 */
@@ -4899,6 +4949,7 @@
   font-size: 32px;
   line-height: 1.2;
   color: var(--theme);
+  font-variant-numeric: tabular-nums; /* 數字遞增時寬度不跳動 */
 }
 
 /* waste-bar：非有害廢棄物 2024／2025 橫條圖（environment_5，ECharts 寫在 js/chart.js） */
@@ -5139,6 +5190,66 @@
   color: var(--theme);
 }
 
+/* risk-cards is-fold：預設只顯示標題，點標題展開說明（governance_2，js/main.js）；各張獨立開合，展開時不撐高同列卡片 */
+.risk-cards.is-fold {
+  align-items: start;
+}
+
+.risk-cards.is-fold .risk-card {
+  padding: 0;
+}
+
+.risk-cards.is-fold .risk-card-head {
+  width: 100%;
+  margin: 0;
+  padding: 24px 32px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--risk-c);
+  background: none;
+  cursor: pointer;
+}
+
+/* 右側 +／−，展開時橫線保留、直線收起 */
+.risk-toggle {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+}
+
+.risk-toggle::before,
+.risk-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--risk-c);
+  transition: transform .3s;
+}
+
+.risk-toggle::after {
+  transform: rotate(90deg);
+}
+
+.risk-card-head[aria-expanded="true"] .risk-toggle::after {
+  transform: rotate(0deg);
+}
+
+.risk-card-body {
+  padding: 0 32px 28px;
+}
+
+.risk-card-body[hidden] {
+  display: none;
+}
+
 /* scene-card：情境分析與關鍵議題假設（governance_2）三欄卡 */
 .scene-card {
   display: flex;
@@ -5340,13 +5451,18 @@
   border-radius: var(--radius);
 }
 
-/* fin-chart、fin-table：財務資訊（report_2，ECharts 寫在 js/chart.js）；損益分組長條、負債／權益堆疊、每股盈餘折線，其餘項目簡表 */
+/* fin-chart、fin-table：財務資訊（report_2，ECharts 寫在 js/chart.js）；損益分組長條、負債／權益堆疊、每股盈餘折線、其餘四項小長條（fin-mini）；fin-table 原簡表已改圖，HTML 保留在註解 */
 .fin-chart.is-pl {
   height: 520px;
 }
 
 .fin-chart.is-bs {
   height: 180px;
+}
+
+/* fin-mini：其餘四項小長條（卡片沿用 social_2 .pay-card，灰底區內加 bg-white） */
+.fin-mini {
+  height: 240px;
 }
 
 .fin-chart.is-eps {
@@ -5470,7 +5586,25 @@
   min-height: 320px;
 }
 
-/* injury-sum：職業傷害精簡表（social_3，取代原 17 列職業傷害表），第一欄項目名稱可折行 */
+/* injury-minis：職業傷害兩張小長條上下排（social_3，取代 injury-sum 精簡表；js/chart.js） */
+.injury-minis {
+  display: grid;
+  gap: 24px;
+}
+
+.injury-minis .item-title small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--txt-gray);
+}
+
+.injury-mini {
+  height: 200px;
+}
+
+/* injury-sum：職業傷害精簡表（social_3，取代原 17 列職業傷害表），第一欄項目名稱可折行；已改 injury-mini，HTML 保留在註解 */
 .perf-table.injury-sum {
   min-width: 560px;
 }
@@ -11008,6 +11142,13 @@ html:has(.status-page) body {
     color: var(--black);
   }
 
+  /* header 高度固定為 --header-height，次選單（依此變數定位）才會緊貼 header 底部、不露出縫隙 */
+  .site-header .navbar {
+    height: var(--header-height);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
   /* mega menu */
   .navbar-expand-xl .navbar-nav {
     position: relative;
@@ -13072,6 +13213,18 @@ html:has(.status-page) body {
     padding: 24px 20px;
   }
 
+  .risk-cards.is-fold .risk-card {
+    padding: 0;
+  }
+
+  .risk-cards.is-fold .risk-card-head {
+    padding: 20px;
+  }
+
+  .risk-card-body {
+    padding: 0 20px 24px;
+  }
+
   /* ========== qa-list、duty-cards、sup-card（governance_1）：改上下堆疊 ========== */
   .qa-item {
     grid-template-columns: 48px minmax(0, 1fr);
@@ -13136,7 +13289,8 @@ html:has(.status-page) body {
     padding: 24px 16px;
   }
 
-  .pay-bar {
+  .pay-bar,
+  .fin-mini {
     height: 180px;
   }
 
@@ -13147,6 +13301,18 @@ html:has(.status-page) body {
   /* 主管／非主管兩張圖改上下排列 */
   .rank-bar {
     height: 640px;
+  }
+
+  .turn-bar {
+    height: 300px;
+  }
+
+  .parental-bar {
+    height: 520px;
+  }
+
+  .injury-mini {
+    height: 180px;
   }
 
 

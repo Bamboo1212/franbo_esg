@@ -627,6 +627,33 @@
               </div>
               <div class="stake-panels is-compact">
                 <div class="stake-panel is-active" id="hirePanel2023" role="tabpanel" aria-labelledby="hireTab2023">
+                  <ul class="rank-sum is-3 list-unstyled">
+                    <li><span>合計新進人數</span><b class="font-en">9</b>人</li>
+                    <li><span>員工總人數</span><b class="font-en">52</b>人</li>
+                    <li class="is-total"><span>新進率</span><b class="font-en">17.3</b>%</li>
+                  </ul>
+                  <div class="turn-bar" data-kind="hire" data-year="2023"></div>
+                </div>
+                <div class="stake-panel" id="hirePanel2024" role="tabpanel" aria-labelledby="hireTab2024" hidden>
+                  <ul class="rank-sum is-3 list-unstyled">
+                    <li><span>合計新進人數</span><b class="font-en">12</b>人</li>
+                    <li><span>員工總人數</span><b class="font-en">59</b>人</li>
+                    <li class="is-total"><span>新進率</span><b class="font-en">20.3</b>%</li>
+                  </ul>
+                  <div class="turn-bar" data-kind="hire" data-year="2024"></div>
+                </div>
+                <div class="stake-panel" id="hirePanel2025" role="tabpanel" aria-labelledby="hireTab2025" hidden>
+                  <ul class="rank-sum is-3 list-unstyled">
+                    <li><span>合計新進人數</span><b class="font-en">10</b>人</li>
+                    <li><span>員工總人數</span><b class="font-en">62</b>人</li>
+                    <li class="is-total"><span>新進率</span><b class="font-en">16.1</b>%</li>
+                  </ul>
+                  <div class="turn-bar" data-kind="hire" data-year="2025"></div>
+                </div>
+              </div>
+              <!-- 原新進人員資料表（改為 turn-bar 圖表＋rank-sum 合計，js/chart.js）
+              <div class="stake-panels is-compact">
+                <div class="stake-panel is-active" id="hirePanel2023" role="tabpanel" aria-labelledby="hireTab2023">
                   <div class="perf-table-wrap">
                     <table class="perf-table hire-table tint-table is-purple">
                       <thead>
@@ -684,7 +711,7 @@
                           <td colspan="4">17.3</td>
                         </tr>
                       </tbody>
-                      <!-- <tbody>
+                      [原註解] <tbody>
                         <tr>
                           <td colspan="5" class="text-start text-wrap bg-transparent">
                             <div class="d-flex">
@@ -697,7 +724,7 @@
                             </div>
                           </td>
                         </tr>
-                      </tbody> -->
+                      </tbody> [/原註解]
                     </table>
                   </div>
                 </div>
@@ -759,7 +786,7 @@
                           <td colspan="4">20.3</td>
                         </tr>
                       </tbody>
-                      <!-- <tbody>
+                      [原註解] <tbody>
                         <tr>
                           <td colspan="5" class="text-start text-wrap bg-transparent">
                             <div class="d-flex">
@@ -772,7 +799,7 @@
                             </div>
                           </td>
                         </tr>
-                      </tbody> -->
+                      </tbody> [/原註解]
                     </table>
                   </div>
                 </div>
@@ -834,7 +861,7 @@
                           <td colspan="4">16.1</td>
                         </tr>
                       </tbody>
-                      <!-- <tbody>
+                      [原註解] <tbody>
                         <tr>
                           <td colspan="5" class="text-start text-wrap bg-transparent">
                             <div class="d-flex">
@@ -847,11 +874,12 @@
                             </div>
                           </td>
                         </tr>
-                      </tbody> -->
+                      </tbody> [/原註解]
                     </table>
                   </div>
                 </div>
               </div>
+              -->
             </div>
           </div>
           <div class="mt-md-5 mt-4">
@@ -873,6 +901,33 @@
                   <button type="button" class="stake-arrow stake-next" aria-label="下一個"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                 </div>
               </div>
+              <div class="stake-panels is-compact">
+                <div class="stake-panel is-active" id="leavePanel2023" role="tabpanel" aria-labelledby="leaveTab2023">
+                  <ul class="rank-sum is-3 list-unstyled">
+                    <li><span>合計離職人數</span><b class="font-en">8</b>人</li>
+                    <li><span>員工總人數</span><b class="font-en">52</b>人</li>
+                    <li class="is-total"><span>離職率</span><b class="font-en">15.38</b>%</li>
+                  </ul>
+                  <div class="turn-bar" data-kind="leave" data-year="2023"></div>
+                </div>
+                <div class="stake-panel" id="leavePanel2024" role="tabpanel" aria-labelledby="leaveTab2024" hidden>
+                  <ul class="rank-sum is-3 list-unstyled">
+                    <li><span>合計離職人數</span><b class="font-en">6</b>人</li>
+                    <li><span>員工總人數</span><b class="font-en">59</b>人</li>
+                    <li class="is-total"><span>離職率</span><b class="font-en">10.17</b>%</li>
+                  </ul>
+                  <div class="turn-bar" data-kind="leave" data-year="2024"></div>
+                </div>
+                <div class="stake-panel" id="leavePanel2025" role="tabpanel" aria-labelledby="leaveTab2025" hidden>
+                  <ul class="rank-sum is-3 list-unstyled">
+                    <li><span>合計離職人數</span><b class="font-en">7</b>人</li>
+                    <li><span>員工總人數</span><b class="font-en">62</b>人</li>
+                    <li class="is-total"><span>離職率</span><b class="font-en">11.3</b>%</li>
+                  </ul>
+                  <div class="turn-bar" data-kind="leave" data-year="2025"></div>
+                </div>
+              </div>
+              <!-- 原離職人員資料表（改為 turn-bar 圖表＋rank-sum 合計，js/chart.js）
               <div class="stake-panels is-compact">
                 <div class="stake-panel is-active" id="leavePanel2023" role="tabpanel" aria-labelledby="leaveTab2023">
                   <div class="perf-table-wrap">
@@ -932,7 +987,7 @@
                           <td colspan="4">15.38</td>
                         </tr>
                       </tbody>
-                      <!-- <tbody>
+                      [原註解] <tbody>
                         <tr>
                           <td colspan="5" class="text-start text-wrap bg-transparent">
                             <div class="d-flex">
@@ -945,7 +1000,7 @@
                             </div>
                           </td>
                         </tr>
-                      </tbody> -->
+                      </tbody> [/原註解]
                     </table>
                   </div>
                 </div>
@@ -1007,7 +1062,7 @@
                           <td colspan="4">10.17</td>
                         </tr>
                       </tbody>
-                      <!-- <tbody>
+                      [原註解] <tbody>
                         <tr>
                           <td colspan="5" class="text-start text-wrap bg-transparent">
                             <div class="d-flex">
@@ -1020,7 +1075,7 @@
                             </div>
                           </td>
                         </tr>
-                      </tbody> -->
+                      </tbody> [/原註解]
                     </table>
                   </div>
                 </div>
@@ -1082,7 +1137,7 @@
                           <td colspan="4">11.3</td>
                         </tr>
                       </tbody>
-                      <!-- <tbody>
+                      [原註解] <tbody>
                         <tr>
                           <td colspan="5" class="text-start text-wrap bg-transparent">
                             <div class="d-flex">
@@ -1095,11 +1150,12 @@
                             </div>
                           </td>
                         </tr>
-                      </tbody> -->
+                      </tbody> [/原註解]
                     </table>
                   </div>
                 </div>
               </div>
+              -->
             </div>
           </div>
           <div class="mt-4">

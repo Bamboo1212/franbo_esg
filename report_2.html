@@ -270,7 +270,7 @@
       </div>
     </section>
 
-    <!-- content1-2：財務資訊（灰底；損益分組長條、負債／權益堆疊、每股盈餘折線，js/chart.js；其餘項目 .fin-table） -->
+    <!-- content1-2：財務資訊（灰底；損益分組長條、負債／權益堆疊、每股盈餘折線、其餘四項小長條 fin-mini＋全 0 兩項 note-bar，js/chart.js） -->
     <section class="bg-gray">
       <div class="container">
         <div class="sec-padding">
@@ -302,6 +302,37 @@
               </div>
             </div>
             <div class="col-12">
+              <div class="row g-4">
+                <div class="col-xl-3 col-md-6">
+                  <div class="pay-card bg-white">
+                    <h3 class="pay-title">營業外收入及支出</h3>
+                    <div class="fin-mini" data-mini="nonop"></div>
+                  </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                  <div class="pay-card bg-white">
+                    <h3 class="pay-title">本期綜合損益總額</h3>
+                    <div class="fin-mini" data-mini="income"></div>
+                  </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                  <div class="pay-card bg-white">
+                    <h3 class="pay-title">股利</h3>
+                    <div class="fin-mini" data-mini="dividend"></div>
+                  </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                  <div class="pay-card bg-white">
+                    <h3 class="pay-title">員工薪資（含員工福利）</h3>
+                    <div class="fin-mini" data-mini="salary"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="note-bar mt-4">
+                <span class="text-icon"><img src="img/icon/icon_240x240_118.png" alt="" width="38" height="38" loading="lazy"></span>
+                <p class="mb-0">支付政府的款項、社區投資：2023、2024、2025 年皆為 0。</p>
+              </div>
+              <!-- 原其餘六項簡表（已改 4 張 fin-mini 小圖＋note-bar）
               <div class="chart-card bg-white">
                 <div class="table-responsive">
                   <table class="fin-table">
@@ -342,9 +373,10 @@
                   </table>
                 </div>
               </div>
+              -->
             </div>
           </div>
-          <!-- 原財務資訊表（損益五項→fin-chart pl、負債／權益→fin-chart bs、每股盈餘→fin-chart eps，其餘六項→.fin-table）
+          <!-- 原財務資訊表（損益五項→fin-chart pl、負債／權益→fin-chart bs、每股盈餘→fin-chart eps，其餘四項→fin-mini、全 0 兩項→note-bar）
           <div class="perf-table-wrap">
             <table class="perf-table">
               <thead>

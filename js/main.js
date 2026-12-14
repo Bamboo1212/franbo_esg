@@ -1249,6 +1249,35 @@ if (typeof Fancybox !== 'undefined') {
   });
 })();
 
+/* ========== 風險管理政策及程序：步驟依序進場（.risk-flow.is-reveal：governance_2 政策及程序、governance_3 改善/處理方式） ==========
+   捲到畫面時，色塊（連同圖示）由左往右一個一個滑入淡入；只跑一次，減少動態效果時直接顯示 */
+(function () {
+  const flows = document.querySelectorAll('.risk-flow.is-reveal');
+  if (!flows.length || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  flows.forEach(function (flow) {
+    const steps = flow.querySelectorAll('.risk-step');
+    gsap.set(steps, { autoAlpha: 0, x: -40 });
+
+    const tl = gsap.timeline({
+      paused: true,
+      defaults: { ease: 'power2.out' }
+    });
+    steps.forEach(function (step, i) {
+      tl.to(step, { autoAlpha: 1, x: 0, duration: 0.6 }, i * 0.35);
+    });
+
+    ScrollTrigger.create({
+      trigger: flow,
+      start: 'top 80%',
+      once: true,
+      onEnter: function () { tl.play(); }
+    });
+  });
+})();
+
 /* ========== 新造船節能裝置：點船圖標註篩選表格（environment_2） ==========
    標註 .ship-pin[data-ship] 對應表格列內 .ship-no 的編號；再點一次同一個標註取消篩選 */
 (function () {
@@ -1273,6 +1302,85 @@ if (typeof Fancybox !== 'undefined') {
   pins.forEach(function (pin) {
     pin.addEventListener('click', function () {
       apply(current === pin.dataset.ship ? null : pin.dataset.ship);
+    });
+  });
+
+  /* 裝置名稱整組置中、組內靠左：以組內最長的名稱為準，算出左右空白相等的左內距，同組共用
+     分組：所有跨兩欄的名稱（上方兩列、最下方淡水製造機）一組；「節能裝置」底下的名稱一組 */
+  const MIN_PAD = 16;
+  const groups = [
+    table.querySelectorAll('tbody th[scope="row"][colspan]'),
+    table.querySelectorAll('tbody th[scope="row"]:not([colspan])')
+  ];
+  function alignNames() {
+    groups.forEach(function (cells) {
+      if (!cells.length) return;
+      const range = document.createRange();
+      let max = 0;
+      cells.forEach(function (cell) {
+        range.selectNodeContents(cell);
+        max = Math.max(max, range.getBoundingClientRect().width);
+      });
+      const pad = Math.max(MIN_PAD, (cells[0].clientWidth - max) / 2);
+      cells.forEach(function (cell) { cell.style.paddingLeft = pad + 'px'; });
+    });
+  }
+  alignNames();
+  if (document.fonts) document.fonts.ready.then(alignNames);
+  if ('ResizeObserver' in window) new ResizeObserver(alignNames).observe(table);
+})();
+
+/* stat-tile：數字遞增動畫（environment_4），捲到卡片時從 0 跑到 HTML 原本的數字，只跑一次
+   小數位數與千分位依原本文字；減少動態效果的使用者直接顯示原數字 */
+(function () {
+  const nums = document.querySelectorAll('.stat-tile-num');
+  if (!nums.length || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  nums.forEach(function (el) {
+    const text = el.textContent.trim();
+    const target = parseFloat(text.replace(/,/g, ''));
+    if (isNaN(target)) return;
+    const decimals = (text.split('.')[1] || '').length;
+    const comma = text.indexOf(',') !== -1;
+    function format(v) {
+      return v.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+        useGrouping: comma
+      });
+    }
+    el.textContent = format(0);
+    const o = { v: 0 };
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 90%',
+      once: true,
+      onEnter: function () {
+        gsap.to(o, {
+          v: target,
+          duration: 1.5,
+          ease: 'power2.out',
+          onUpdate: function () { el.textContent = format(o.v); },
+          onComplete: function () { el.textContent = text; }
+        });
+      }
+    });
+  });
+})();
+
+/* risk-cards is-fold：風險卡預設收合，點標題展開／收起說明（governance_2），每張獨立開合 */
+(function () {
+  document.querySelectorAll('.risk-cards.is-fold .risk-card-head[aria-controls]').forEach(function (btn) {
+    const body = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!body) return;
+    btn.addEventListener('click', function () {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.hidden = !open;
+      // 展開後頁面高度變了，讓捲動動畫重新計算位置
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
     });
   });
 })();

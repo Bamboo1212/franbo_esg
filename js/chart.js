@@ -986,8 +986,281 @@ const chartKit = (function () {
   });
 })();
 
+/* ========== 新進／離職人員資料：年齡組×性別分組長條（social_1 .turn-bar，年度頁籤切換） ==========
+   data-kind="hire"／"leave"；男 theme、女 orange（同職別圖），柱頂標人數，比率放在提示框；
+   人數與比率照原表，原表「–」人數畫 0、不標數字，比率提示框照寫「–」（2024 新進 30-50 歲男性 1 人、比率原表為「–」，照原表）；
+   兩組六張圖 y 軸共用上限 8，年度間可直接比較；圖表在隱藏頁籤內寬度為 0，第一次顯示時才建立 */
+(function () {
+  const els = document.querySelectorAll('.turn-bar');
+  if (!els.length || typeof echarts === 'undefined') return;
+
+  const c = chartKit.colors;
+  const ages = ['30歲以下', '30-50歲', '51歲以上'];
+  const genders = [{ name: '男性', color: c.theme }, { name: '女性', color: c.orange }];
+  // 每年：[男性人數, 男性比率, 女性人數, 女性比率]，依年齡組順序
+  const data = {
+    hire: {
+      rate: '新進率',
+      2023: [[2, 1, 0], ['3.85', '1.92', '–'], [2, 4, 0], ['3.85', '7.69', '–']],
+      2024: [[3, 1, 0], ['5.08', '–', '–'], [2, 6, 1], ['3.39', '10.17', '1.69']],
+      2025: [[0, 2, 1], ['–', '3.23', '1.61'], [1, 5, 1], ['1.61', '8.06', '1.61']]
+    },
+    leave: {
+      rate: '離職率',
+      2023: [[0, 2, 0], ['–', '3.85', '–'], [1, 5, 0], ['1.92', '9.62', '–']],
+      2024: [[0, 2, 0], ['–', '3.39', '–'], [0, 4, 0], ['–', '6.78', '–']],
+      2025: [[3, 0, 0], ['4.84', '–', '–'], [1, 1, 2], ['1.61', '1.61', '3.23']]
+    }
+  };
+
+  function build(el) {
+    const set = data[el.dataset.kind];
+    const d = set[el.dataset.year];
+    const narrow = el.clientWidth < 576;
+    return Object.assign({}, chartKit.base, {
+      legend: {
+        bottom: 0,
+        left: 'center',
+        data: genders.map(function (g) { return g.name; }),
+        itemWidth: 16,
+        itemHeight: 16,
+        itemGap: 24,
+        icon: 'circle',
+        textStyle: { fontSize: narrow ? 14 : 16, color: c.black }
+      },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(0, 0, 0, .04)' } },
+        textStyle: { color: c.black, fontSize: 16 },
+        formatter: function (params) {
+          const i = params[0].dataIndex;
+          return '<b>' + ages[i] + '</b>' + genders.map(function (g, k) {
+            const n = d[k * 2][i];
+            const r = d[k * 2 + 1][i];
+            return '<br>' + chartKit.dot(g.color) + g.name + '：' + (n || '–') + (n ? ' 人' : '') + '，' + set.rate + ' ' + r + (r === '–' ? '' : '%');
+          }).join('');
+        }
+      },
+      grid: { left: 8, right: 8, top: 32, bottom: 48, containLabel: true },
+      xAxis: {
+        type: 'category',
+        data: ages,
+        axisLine: { lineStyle: { color: c.theme, width: 1 } },
+        axisTick: { show: false },
+        axisLabel: { margin: 12, fontSize: narrow ? 14 : 16, color: c.theme }
+      },
+      yAxis: {
+        type: 'value',
+        min: 0,
+        max: 8,
+        interval: 2,
+        axisLine: { show: true, lineStyle: { color: c.theme, width: 1 } },
+        axisTick: { show: false },
+        axisLabel: { fontSize: narrow ? 12 : 16, color: c.gray },
+        splitLine: { lineStyle: { type: 'dotted', color: c.gray, opacity: .5 } }
+      },
+      series: genders.map(function (g, k) {
+        return {
+          type: 'bar',
+          name: g.name,
+          barMaxWidth: 40,
+          barGap: '20%',
+          itemStyle: { color: g.color },
+          label: {
+            show: true,
+            position: 'top',
+            distance: 6,
+            color: g.color,
+            fontSize: 16,
+            fontWeight: 700,
+            fontFamily: 'Jost',
+            formatter: function (p) { return p.value ? p.value : ''; }
+          },
+          data: d[k * 2]
+        };
+      })
+    });
+  }
+
+  const charts = [];
+
+  function draw(el) {
+    if (el.offsetWidth === 0) return; // 所在頁籤還沒顯示
+    let item = charts.find(function (x) { return x.el === el; });
+    if (!item) {
+      item = { el: el, chart: chartKit.init(el) };
+      charts.push(item);
+    } else {
+      item.chart.resize();
+    }
+    item.chart.setOption(build(el));
+  }
+
+  // 新進、離職各一組頁籤，分別處理
+  const groups = [];
+  els.forEach(function (el) {
+    const panels = el.closest('.stake-panels');
+    if (groups.indexOf(panels) === -1) groups.push(panels);
+  });
+  groups.forEach(function (panels) {
+    const mine = Array.prototype.filter.call(els, function (el) { return panels.contains(el); });
+    chartKit.onView(panels, function () { mine.forEach(draw); });
+    panels.parentElement.querySelectorAll('.stake-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        requestAnimationFrame(function () { mine.forEach(draw); });
+      });
+    });
+  });
+
+  window.addEventListener('resize', function () {
+    charts.forEach(function (x) { if (x.el.offsetWidth) x.chart.setOption(build(x.el)); });
+  });
+})();
+
+/* ========== 育嬰留停：六項人數橫向堆疊長條（social_2 .parental-bar，年度頁籤切換） ==========
+   男 theme、女 orange；段內標人數，柱尾標合計，原表「–」的項目沒有柱子、柱尾標「–」；
+   三個年度 x 軸共用上限 6；圖表在隱藏頁籤內寬度為 0，第一次顯示時才建立 */
+(function () {
+  const els = document.querySelectorAll('.parental-bar');
+  if (!els.length || typeof echarts === 'undefined') return;
+
+  const c = chartKit.colors;
+  const items = [
+    '符合育嬰留停申請資格人數A',
+    '當年度實際申請育嬰留停人數B',
+    '當年度育嬰留停應復職人數C',
+    '當年度育嬰留停實際復職人數D',
+    '前一年度育嬰留停實際復職人數E',
+    '前一年度育嬰留停復職後持續工作一年人數F'
+  ];
+  const genders = [{ name: '男性', color: c.theme }, { name: '女性', color: c.orange }];
+  // 每年：[男性, 女性, 合計]，依 A–F 順序；0 代表原表「–」
+  const data = {
+    2023: [[2, 0, 0, 0, 0, 0], [3, 1, 1, 0, 0, 0], [5, 1, 1, 0, 0, 0]],
+    2024: [[2, 0, 0, 0, 0, 0], [4, 0, 0, 0, 0, 0], [6, 0, 0, 0, 0, 0]],
+    2025: [[2, 0, 0, 0, 0, 0], [2, 0, 0, 0, 0, 0], [4, 0, 0, 0, 0, 0]]
+  };
+  const show = function (v) { return v ? String(v) : '–'; };
+
+  function build(el) {
+    const d = data[el.dataset.year];
+    const narrow = el.clientWidth < 576;
+    return Object.assign({}, chartKit.base, {
+      legend: {
+        bottom: 0,
+        left: 'center',
+        data: genders.map(function (g) { return g.name; }),
+        itemWidth: 16,
+        itemHeight: 16,
+        itemGap: 24,
+        icon: 'circle',
+        textStyle: { fontSize: narrow ? 14 : 16, color: c.black }
+      },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(0, 0, 0, .04)' } },
+        textStyle: { color: c.black, fontSize: 16 },
+        formatter: function (params) {
+          const i = params[0].dataIndex;
+          return '<b>' + items[i] + '</b>' + genders.map(function (g, k) {
+            return '<br>' + chartKit.dot(g.color) + g.name + '：' + show(d[k][i]);
+          }).join('') + '<br>合計：' + show(d[2][i]);
+        }
+      },
+      grid: { left: 8, right: 40, top: 0, bottom: 72, containLabel: true },
+      yAxis: {
+        type: 'category',
+        data: items,
+        inverse: true,
+        axisLine: { lineStyle: { color: c.theme, width: 1 } },
+        axisTick: { show: false },
+        // 窄版名稱限寬換行
+        axisLabel: narrow
+          ? { margin: 12, fontSize: 13, color: c.theme, width: 120, overflow: 'break', lineHeight: 18 }
+          : { margin: 12, fontSize: 16, color: c.theme }
+      },
+      xAxis: {
+        type: 'value',
+        min: 0,
+        max: 6,
+        interval: 2,
+        axisLine: { show: true, lineStyle: { color: c.theme, width: 1 } },
+        axisTick: { show: false },
+        axisLabel: { fontSize: narrow ? 12 : 16, color: c.gray },
+        splitLine: { lineStyle: { type: 'dotted', color: c.gray, opacity: .5 } }
+      },
+      series: genders.map(function (g, k) {
+        return {
+          type: 'bar',
+          name: g.name,
+          stack: 'parental',
+          barMaxWidth: 28,
+          itemStyle: { color: g.color },
+          label: {
+            show: true,
+            position: 'inside',
+            color: '#fff',
+            fontSize: 14,
+            fontWeight: 700,
+            fontFamily: 'Jost',
+            formatter: function (p) { return p.value ? p.value : ''; }
+          },
+          data: d[k]
+        };
+      }).concat([{
+        // 柱尾合計：疊在最後、寬度 0 的透明段，只用來放標籤
+        type: 'bar',
+        name: '合計',
+        stack: 'parental',
+        silent: true,
+        itemStyle: { color: 'transparent' },
+        label: {
+          show: true,
+          position: 'right',
+          distance: 8,
+          color: c.black,
+          fontSize: 16,
+          fontWeight: 700,
+          fontFamily: 'Jost',
+          formatter: function (p) { return show(d[2][p.dataIndex]); }
+        },
+        tooltip: { show: false },
+        data: d[2].map(function () { return 0; })
+      }])
+    });
+  }
+
+  const charts = [];
+
+  function draw(el) {
+    if (el.offsetWidth === 0) return; // 所在頁籤還沒顯示
+    let item = charts.find(function (x) { return x.el === el; });
+    if (!item) {
+      item = { el: el, chart: chartKit.init(el) };
+      charts.push(item);
+    } else {
+      item.chart.resize();
+    }
+    item.chart.setOption(build(el));
+  }
+
+  const panels = els[0].closest('.stake-panels');
+  chartKit.onView(panels, function () { els.forEach(draw); });
+  panels.parentElement.querySelectorAll('.stake-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      requestAnimationFrame(function () { els.forEach(draw); });
+    });
+  });
+
+  window.addEventListener('resize', function () {
+    charts.forEach(function (x) { if (x.el.offsetWidth) x.chart.setOption(build(x.el)); });
+  });
+})();
+
 /* ========== 非擔任主管職務之全時員工薪資資訊：四張小長條圖（social_2） ==========
-   人數、薪資總額、平均數、中位數各一張，三個年度；年份色同全站：2023、2024 theme，2025 orange；
+   人數、薪資總額、平均數、中位數各一張，三個年度；另有經營績效與員工薪酬連結 4 張（link-*，民國年，set.years）；年份色同全站：2023、2024 theme，2025 orange；
    每根長條頂端標數值（千分位），與前一年度的增減寫在卡片標題下方；
    第四輪加 y 軸（全站樣式：主色軸線、灰色點狀格線、灰色刻度字 16，窄版 12），刻度自算整數間距 */
 (function () {
@@ -1002,7 +1275,12 @@ const chartKit = (function () {
     count: { unit: '人', values: [45, 44, 50] },
     total: { unit: '仟元', values: [37632, 43484, 50431] },
     avg: { unit: '仟元', values: [836, 988, 1009] },
-    median: { unit: '仟元', values: [773, 902, 904] }
+    median: { unit: '仟元', values: [773, 902, 904] },
+    // 經營績效與員工薪酬連結（民國 112–114 年，由舊到新；最新一年 orange；112、113 照原截圖，114 取自 2025 報告書：稅前淨利 p.9 財務表、薪資 p.52 薪資表）
+    'link-profit': { unit: '仟元', years: ['112年', '113年', '114年'], values: [519031, 605715, 711522] },
+    'link-total': { unit: '仟元', years: ['112年', '113年', '114年'], values: [37632, 43484, 50431] },
+    'link-avg': { unit: '仟元', years: ['112年', '113年', '114年'], values: [836, 988, 1009] },
+    'link-median': { unit: '仟元', years: ['112年', '113年', '114年'], values: [773, 902, 904] }
   };
 
   els.forEach(function (el) {
@@ -1031,12 +1309,12 @@ const chartKit = (function () {
           textStyle: { color: c.black, fontSize: 16 },
           formatter: function (params) {
             const p = params[0];
-            return '<b>' + p.name + ' 年</b><br>' + chartKit.dot(p.color) + chartKit.fmt(p.value) + ' ' + set.unit;
+            return '<b>' + p.name + (set.years ? '' : ' 年') + '</b><br>' + chartKit.dot(p.color) + chartKit.fmt(p.value) + ' ' + set.unit;
           }
         },
         xAxis: {
           type: 'category',
-          data: years,
+          data: set.years || years,
           axisLine: { lineStyle: { color: c.theme, width: 1 } },
           axisTick: { show: false },
           axisLabel: { margin: 12, fontSize: 16, fontFamily: 'Jost', color: c.theme }
@@ -1065,6 +1343,169 @@ const chartKit = (function () {
             formatter: function (p) { return chartKit.fmt(p.value); }
           },
           data: set.values.map(function (v, i) {
+            return { value: v, itemStyle: { color: yearColors[i] } };
+          })
+        }]
+      });
+    }
+
+    const chart = chartKit.init(el);
+    let drawn = false;
+    chartKit.onView(el, function () { drawn = true; chart.setOption(build()); });
+    window.addEventListener('resize', function () { if (drawn) chart.setOption(build()); });
+  });
+})();
+
+/* ========== 公平績效考核：每職類男女兩個圓環（social_4 .review-ring） ==========
+   data-role＝職類名稱；男 theme、女 orange，比例照原表（三職類男女皆 100%），圓環中央標百分比、下方標性別；
+   提示框寫原表項目名稱 */
+(function () {
+  const els = document.querySelectorAll('.review-ring');
+  if (!els.length || typeof echarts === 'undefined') return;
+
+  const c = chartKit.colors;
+  const track = 'rgba(0, 0, 0, .08)';
+  const data = {
+    '管理職': [100, 100],
+    '非管理職': [100, 100],
+    '直接人員(船員)': [100, 100]
+  };
+  const genders = [
+    { name: '男性', item: '接受考核的男性員工比例(%)', color: c.theme, x: '27%' },
+    { name: '女性', item: '接受考核的女性員工比例(%)', color: c.orange, x: '73%' }
+  ];
+
+  els.forEach(function (el) {
+    const role = el.dataset.role;
+    const values = data[role];
+    if (!values) return;
+
+    function build() {
+      const narrow = el.clientWidth < 300;
+      return Object.assign({}, chartKit.base, {
+        tooltip: {
+          trigger: 'item',
+          confine: true,
+          textStyle: { color: c.black, fontSize: 16 },
+          formatter: function (p) {
+            if (p.name === 'rest') return '';
+            const g = genders[p.seriesIndex];
+            return '<b>' + role + '</b><br>' + chartKit.dot(g.color) + g.item + '：' + values[p.seriesIndex];
+          }
+        },
+        title: genders.map(function (g) {
+          return {
+            text: g.name,
+            left: g.x,
+            bottom: 0,
+            textAlign: 'center',
+            textStyle: { fontSize: narrow ? 14 : 16, fontWeight: 400, color: c.black }
+          };
+        }),
+        series: genders.map(function (g, i) {
+          const v = values[i];
+          return {
+            type: 'pie',
+            center: [g.x, '44%'],
+            radius: ['56%', '74%'],
+            startAngle: 90,
+            avoidLabelOverlap: false,
+            emphasis: { scale: false },
+            label: {
+              show: true,
+              position: 'center',
+              formatter: function () { return '{n|' + v + '}{u|%}'; },
+              rich: {
+                n: { fontSize: narrow ? 24 : 28, fontFamily: 'Jost', fontWeight: 700, color: g.color },
+                u: { fontSize: narrow ? 14 : 16, fontFamily: 'Jost', fontWeight: 700, color: g.color, padding: [6, 0, 0, 2] }
+              }
+            },
+            labelLine: { show: false },
+            data: [
+              { value: v, name: g.name, itemStyle: { color: g.color } },
+              { value: 100 - v, name: 'rest', itemStyle: { color: track }, tooltip: { show: false }, label: { show: false } }
+            ]
+          };
+        })
+      });
+    }
+
+    const chart = chartKit.init(el);
+    let drawn = false;
+    chartKit.onView(el, function () { drawn = true; chart.setOption(build()); });
+    window.addEventListener('resize', function () { if (drawn) chart.setOption(build()); });
+  });
+})();
+
+/* ========== 職業傷害：可記錄之職業傷害數／比率小長條（social_3 .injury-mini，辦公室、船隊各兩張） ==========
+   data-injury="office-count"／"office-rate"／"fleet-count"／"fleet-rate"；年份色同全站：2023、2024 theme，2025 orange；
+   數值照原表字串標在柱頂，原表「–」不畫柱子、在軸上標「–」；件數軸固定 0–2（整數），比率軸用全站自動刻度 */
+(function () {
+  const els = document.querySelectorAll('.injury-mini');
+  if (!els.length || typeof echarts === 'undefined') return;
+
+  const c = chartKit.colors;
+  const yearColors = [c.theme, c.theme, c.orange];
+  const years = ['2023', '2024', '2025'];
+  const data = {
+    'office-count': { unit: '人次', values: ['–', '1', '1'] },
+    'office-rate': { unit: '%', values: ['–', '10.76', '10.07'] },
+    'fleet-count': { unit: '人次', values: ['1', '1', '1'] },
+    'fleet-rate': { unit: '%', values: ['2.125', '2.004', '1.29'] }
+  };
+
+  els.forEach(function (el) {
+    const set = data[el.dataset.injury];
+    if (!set) return;
+    const nums = set.values.map(function (v) { return v === '–' ? 0 : parseFloat(v); });
+    const isCount = set.unit === '人次';
+
+    function build() {
+      const narrow = el.clientWidth < 420;
+      let axis, labelW;
+      if (isCount) {
+        axis = Object.assign({}, chartKit.valueAxis(1, narrow).axis, { min: 0, max: 2, interval: 1 });
+        labelW = narrow ? 24 : 28;
+      } else {
+        const y = chartKit.valueAxis(Math.max.apply(null, nums), narrow);
+        axis = y.axis;
+        labelW = y.width;
+      }
+      return Object.assign({}, chartKit.base, {
+        grid: { left: labelW, right: 8, top: 32, bottom: 36 },
+        tooltip: {
+          trigger: 'axis',
+          confine: true,
+          axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(0, 0, 0, .04)' } },
+          textStyle: { color: c.black, fontSize: 16 },
+          formatter: function (params) {
+            const p = params[0];
+            const v = set.values[p.dataIndex];
+            return '<b>' + p.name + ' 年</b><br>' + chartKit.dot(yearColors[p.dataIndex]) + v + (v === '–' ? '' : ' ' + set.unit);
+          }
+        },
+        xAxis: {
+          type: 'category',
+          data: years,
+          axisLine: { lineStyle: { color: c.theme, width: 1 } },
+          axisTick: { show: false },
+          axisLabel: { margin: 12, fontSize: 16, fontFamily: 'Jost', color: c.theme }
+        },
+        yAxis: axis,
+        series: [{
+          type: 'bar',
+          barMaxWidth: 40,
+          label: {
+            show: true,
+            position: 'top',
+            distance: 6,
+            fontSize: narrow ? 14 : 16,
+            fontFamily: 'Jost',
+            fontWeight: 700,
+            color: c.black,
+            formatter: function (p) { return set.values[p.dataIndex]; }
+          },
+          data: nums.map(function (v, i) {
             return { value: v, itemStyle: { color: yearColors[i] } };
           })
         }]
@@ -2031,5 +2472,95 @@ const chartKit = (function () {
     if (!build) return;
     const chart = chartKit.init(el);
     chartKit.onView(el, function () { chart.setOption(build(el.clientWidth < 420)); });
+  });
+})();
+
+/* ========== 財務資訊其餘四項：小長條卡（report_2 .fin-mini，同 social_2 pay-bar 樣式） ==========
+   營業外收入及支出、本期綜合損益總額、股利、員工薪資各一張，三個年度（仟元，照原表）；
+   年份色同全站：2023、2024 theme，2025 orange；負值照原表加括號，柱子往零軸下方畫、數值標在柱底 */
+(function () {
+  const els = document.querySelectorAll('.fin-mini');
+  if (!els.length || typeof echarts === 'undefined') return;
+
+  const c = chartKit.colors;
+  const yearColors = [c.theme, c.theme, c.orange];
+  const years = ['2023', '2024', '2025'];
+  const data = {
+    nonop: { values: [6635, -70354, -139022], min: -200000, max: 50000, step: 50000 },
+    income: { values: [406795, 1037795, 371717] },
+    dividend: { values: [148786, 156271, 165167] },
+    salary: { values: [301578, 379194, 448913] }
+  };
+  const money = function (v) { return v < 0 ? '(' + chartKit.fmt(-v) + ')' : chartKit.fmt(v); };
+
+  els.forEach(function (el) {
+    const set = data[el.dataset.mini];
+    if (!set) return;
+
+    function build() {
+      const narrow = el.clientWidth < 420;
+      // 全為正值用全站自動刻度；營業外收支有負值，刻度寫死
+      let axis, labelW;
+      if (set.min === undefined) {
+        const y = chartKit.valueAxis(Math.max.apply(null, set.values), narrow);
+        axis = y.axis;
+        labelW = y.width;
+      } else {
+        const base = chartKit.valueAxis(set.max, narrow).axis;
+        axis = Object.assign({}, base, {
+          min: set.min,
+          max: set.max,
+          interval: set.step,
+          axisLabel: Object.assign({}, base.axisLabel, { formatter: function (v) { return money(v); } })
+        });
+        labelW = money(set.min).length * (narrow ? 7 : 9) + 16;
+      }
+      return Object.assign({}, chartKit.base, {
+        grid: { left: labelW, right: 8, top: 40, bottom: 36 },
+        tooltip: {
+          trigger: 'axis',
+          confine: true,
+          axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(0, 0, 0, .04)' } },
+          textStyle: { color: c.black, fontSize: 16 },
+          formatter: function (params) {
+            const p = params[0];
+            return '<b>' + p.name + ' 年</b><br>' + chartKit.dot(p.color) + money(p.value) + ' 仟元';
+          }
+        },
+        // 年份軸固定在圖底（有負值時不跟著零軸跑到中間）
+        xAxis: {
+          type: 'category',
+          data: years,
+          axisLine: { onZero: false, lineStyle: { color: c.theme, width: 1 } },
+          axisTick: { show: false },
+          axisLabel: { margin: 12, fontSize: 16, fontFamily: 'Jost', color: c.theme }
+        },
+        yAxis: axis,
+        series: [{
+          type: 'bar',
+          barMaxWidth: 40,
+          label: {
+            show: true,
+            position: 'top',
+            distance: 6,
+            fontSize: narrow ? 14 : 16,
+            fontFamily: 'Jost',
+            fontWeight: 700,
+            color: c.black,
+            formatter: function (p) { return money(p.value); }
+          },
+          data: set.values.map(function (v, i) {
+            const item = { value: v, itemStyle: { color: yearColors[i] } };
+            if (v < 0) item.label = { position: 'bottom' };
+            return item;
+          })
+        }]
+      });
+    }
+
+    const chart = chartKit.init(el);
+    let drawn = false;
+    chartKit.onView(el, function () { drawn = true; chart.setOption(build()); });
+    window.addEventListener('resize', function () { if (drawn) chart.setOption(build()); });
   });
 })();
