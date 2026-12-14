@@ -288,6 +288,7 @@
 
 .navbar-brand img {
   max-width: 220px;
+  aspect-ratio: 180/43;
 }
 
 .funcs-wrap {
