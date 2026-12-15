@@ -394,9 +394,9 @@ const chartKit = (function () {
   });
 })();
 
-/* ========== 員工滿意度調查：各項平均分數橫條圖（social_2） ==========
-   規則沿用採購比例長條圖：theme 色座標軸、點狀格線、axis tooltip、直角長條；
-   高於整體平均 theme、低於整體平均 orange（兩色已用 dataviz 驗證器檢查），灰色底軌表示滿分 5，虛線為整體平均 */
+/* ========== 員工滿意度調查：各項平均分數直條圖（social_2） ==========
+   客戶不喜歡橫式，改直條（由高到低、左到右）；高於整體平均 theme、低於整體平均 orange，灰色底軌表示滿分 5，虛線為整體平均；
+   窄容器（手機）項目名稱改直排、柱頂數值轉 90 度，11 根才放得下；平均線文字改放右上角 */
 (function () {
   const el = document.querySelector('.survey-bar');
   if (!el || typeof echarts === 'undefined') return;
@@ -406,7 +406,7 @@ const chartKit = (function () {
   const track = css.getPropertyValue('--gray').trim();
 
   const avg = 3.76;
-  // 由高到低，y 軸 inverse 讓第一項在最上面
+  // 由高到低，左到右
   const items = [
     ['LINE 群組溝通', 3.96],
     ['辦公室安全', 3.92],
@@ -422,6 +422,8 @@ const chartKit = (function () {
   ];
   const names = items.map(function (r) { return r[0]; });
   const fix2 = function (v) { return v.toFixed(2); };
+  // 直排：中文一字一行，英文單字（LINE）不拆
+  const vertical = function (t) { return t.replace(/\s+/g, '').match(/[A-Za-z]+|./g).join('\n'); };
 
   // 高於、低於平均拆成兩個系列（不屬於該系列的項目填 '-'），同一個 stack 讓兩者落在同一位置，tooltip 才能顯示所屬分組
   const groups = [
@@ -429,93 +431,87 @@ const chartKit = (function () {
     { name: '低於整體平均', color: c.orange, test: function (v) { return v < avg; } }
   ];
 
-  const option = Object.assign({}, chartKit.base, {
-    // 上方只留平均線標籤的空間
-    grid: { left: 24, right: 64, top: 56, bottom: 48, containLabel: true },
-    tooltip: {
-      trigger: 'axis',
-      confine: true,
-      axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(0, 0, 0, .04)' } },
-      textStyle: { color: c.black, fontSize: 16 },
-      formatter: function (params) {
-        const p = params.filter(function (x) { return x.value !== '-'; })[0];
-        return '<b>' + p.name + '</b><br>' + chartKit.dot(p.color) + p.seriesName + '：' + fix2(p.value);
-      }
-    },
-    xAxis: {
-      type: 'value',
-      min: 0,
-      max: 5,
-      interval: 1,
-      axisLine: { show: true, lineStyle: { color: c.theme, width: 1 } },
-      axisLabel: { margin: 16, fontSize: 16, color: c.gray },
-      splitLine: { lineStyle: { type: 'dotted', color: c.gray, opacity: .5 } }
-    },
-    yAxis: {
-      type: 'category',
-      inverse: true,
-      data: names,
-      axisLine: { lineStyle: { color: c.theme, width: 1 } },
-      axisTick: { show: false },
-      axisLabel: { margin: 16, fontSize: 16, color: c.theme }
-    },
-    series: groups.map(function (g, i) {
-      const s = {
-        type: 'bar',
-        name: g.name,
-        stack: 'score',
-        barWidth: 16,
-        itemStyle: { color: g.color },
-        label: {
-          show: true,
-          position: 'right',
-          distance: 8,
-          color: c.black,
-          fontSize: 16,
-          fontFamily: 'Jost',
-          formatter: function (p) { return fix2(p.value); }
-        },
-        data: items.map(function (r) { return g.test(r[1]) ? r[1] : '-'; })
-      };
-      // 底軌與平均線只掛在第一個系列，避免重複繪製
-      if (i === 0) {
-        s.showBackground = true;
-        s.backgroundStyle = { color: track };
-        s.markLine = {
-          silent: true,
-          symbol: 'none',
-          lineStyle: { type: 'dashed', color: c.theme, width: 1 },
-          label: { position: 'start', distance: 8, fontSize: 16, color: c.theme, formatter: '整體平均：' + fix2(avg) },
-          data: [{ xAxis: avg }] // y 軸 inverse，start 端在上方
-        };
-      }
-      return s;
-    })
-  });
-
-  // 窄容器（手機）字級縮為 14、左右留白縮小，繪圖區才夠寬
-  function fit() {
+  function build() {
     const narrow = el.clientWidth < 576;
-    const f = narrow ? 14 : 16;
-    const label = { fontSize: f };
-    return {
-      grid: { left: narrow ? 8 : 24, right: narrow ? 48 : 64 },
-      xAxis: { axisLabel: { fontSize: f } },
-      yAxis: { axisLabel: { fontSize: f, margin: narrow ? 8 : 16 } },
-      series: [{ label: label, markLine: { label: label } }, { label: label }]
-    };
+    const f = narrow ? 13 : 16;
+    return Object.assign({}, chartKit.base, {
+      grid: { left: narrow ? 8 : 16, right: narrow ? 8 : 16, top: 40, bottom: 8, containLabel: true },
+      graphic: narrow ? [{
+        type: 'group',
+        right: 8,
+        top: 4,
+        children: [
+          { type: 'line', shape: { x1: 0, y1: 9, x2: 20, y2: 9 }, style: { stroke: c.theme, lineWidth: 1, lineDash: [4, 3] } },
+          { type: 'text', left: 26, top: 0, style: { text: '整體平均：' + fix2(avg), fill: c.theme, fontSize: 13 } }
+        ]
+      }] : [],
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(0, 0, 0, .04)' } },
+        textStyle: { color: c.black, fontSize: 16 },
+        formatter: function (params) {
+          const p = params.filter(function (x) { return x.value !== '-'; })[0];
+          return '<b>' + p.name + '</b><br>' + chartKit.dot(p.color) + p.seriesName + '：' + fix2(p.value);
+        }
+      },
+      xAxis: {
+        type: 'category',
+        data: names,
+        axisLine: { lineStyle: { color: c.theme, width: 1 } },
+        axisTick: { show: false },
+        axisLabel: narrow
+          ? { interval: 0, margin: 8, fontSize: f, lineHeight: 16, color: c.theme, formatter: vertical }
+          : { interval: 0, margin: 12, fontSize: f, lineHeight: 22, color: c.theme, width: 84, overflow: 'break' }
+      },
+      yAxis: {
+        type: 'value',
+        min: 0,
+        max: 5,
+        interval: 1,
+        axisLine: { show: true, lineStyle: { color: c.theme, width: 1 } },
+        axisLabel: { margin: narrow ? 8 : 12, fontSize: narrow ? 12 : 16, color: c.gray },
+        splitLine: { lineStyle: { type: 'dotted', color: c.gray, opacity: .5 } }
+      },
+      series: groups.map(function (g, i) {
+        const s = {
+          type: 'bar',
+          name: g.name,
+          stack: 'score',
+          barMaxWidth: narrow ? 14 : 32,
+          itemStyle: { color: g.color },
+          label: narrow
+            ? { show: true, position: 'top', rotate: 90, align: 'left', verticalAlign: 'middle', distance: 6, color: c.black, fontSize: 12, fontFamily: 'Jost', textBorderColor: '#fff', textBorderWidth: 3, formatter: function (p) { return fix2(p.value); } }
+            : { show: true, position: 'top', distance: 6, color: c.black, fontSize: 16, fontFamily: 'Jost', textBorderColor: '#fff', textBorderWidth: 3, formatter: function (p) { return fix2(p.value); } },
+          data: items.map(function (r) { return g.test(r[1]) ? r[1] : '-'; })
+        };
+        // 底軌與平均線只掛在第一個系列，避免重複繪製
+        if (i === 0) {
+          s.showBackground = true;
+          s.backgroundStyle = { color: track };
+          s.markLine = {
+            silent: true,
+            symbol: 'none',
+            lineStyle: { type: 'dashed', color: c.theme, width: 1 },
+            // 窄版虛線上的字會壓到柱頂數值，改在右上角另標（graphic）
+            label: { show: !narrow, position: 'insideEndTop', distance: 4, fontSize: 16, color: c.theme, formatter: '整體平均：' + fix2(avg) },
+            data: [{ yAxis: avg }]
+          };
+        }
+        return s;
+      })
+    });
   }
 
   const chart = chartKit.init(el);
   let drawn = false;
   chartKit.onView(el, function () {
     drawn = true;
-    chart.setOption(option);
-    chart.setOption(fit());
+    chart.setOption(build());
   });
 
   window.addEventListener('resize', function () {
-    if (drawn) chart.setOption(fit());
+    if (drawn) chart.setOption(build());
   });
 })();
 

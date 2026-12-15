@@ -287,8 +287,10 @@
 }
 
 .navbar-brand img {
+  width: 100%; /* 白、藍兩張 logo 原圖尺寸不同（220×64／183×53），統一用同寬顯示才會對齊 */
   max-width: 220px;
   aspect-ratio: 180/43;
+  transition: opacity .3s ease;
 }
 
 .funcs-wrap {
@@ -1315,6 +1317,10 @@
 .footer-logo {
   display: block;
   width: 200px;
+}
+
+.footer-logo img {
+  aspect-ratio: 180 / 43;
 }
 
 .footer-contact-list {
@@ -2755,6 +2761,11 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
+}
+
+/* 下標（CO2 的 2）底部對齊前面文字的基線，不再往下沉（bootstrap 預設 bottom: -.25em） */
+.assoc-list sub {
+  bottom: 0;
 }
 
 /* 圓點對齊第一行文字：(行高 1.75em − 圓點 10px) ÷ 2 */
@@ -5715,7 +5726,7 @@
 }
 
 .survey-bar {
-  height: 560px;
+  height: 480px; /* 直條圖（原橫條 560） */
 }
 
 /* ==========================================================
@@ -11067,6 +11078,13 @@ html:has(.status-page) body {
     opacity: 1;
   }
 
+  /* 藍色 logo 出現時白色 logo 同時淡出，避免兩張疊在一起 */
+  .site-header:hover .navbar-brand img:not(.blue-logo),
+  .site-header.is-scrolled .navbar-brand img:not(.blue-logo),
+  .site-header.is-search-open .navbar-brand img:not(.blue-logo) {
+    opacity: 0;
+  }
+
   .site-header:hover .nav-link,
   .site-header.is-scrolled .nav-link,
   .site-header.is-search-open .nav-link {
@@ -11630,6 +11648,12 @@ html:has(.status-page) body {
   .site-header.is-search-open .navbar-brand .blue-logo,
   .site-header.is-menu-open .navbar-brand .blue-logo {
     opacity: 1;
+  }
+
+  .site-header.is-scrolled .navbar-brand img:not(.blue-logo),
+  .site-header.is-search-open .navbar-brand img:not(.blue-logo),
+  .site-header.is-menu-open .navbar-brand img:not(.blue-logo) {
+    opacity: 0;
   }
 
   .site-header.is-scrolled .nav-link,
@@ -13292,6 +13316,11 @@ html:has(.status-page) body {
   .pay-bar,
   .fin-mini {
     height: 180px;
+  }
+
+  /* 手機項目名稱直排，加高 */
+  .survey-bar {
+    height: 560px;
   }
 
   .crew-pie {
